@@ -7,7 +7,7 @@ export const siteConfig = {
   location: 'Yogyakarta, Indonesia',
   email: 'wildanfebrian9@gmail.com',
   siteUrl: 'https://wildf20.github.io',
-  resumePath: '/resume/resume-placeholder.pdf',
+  resumePath: '/resume/wildan-febrian-cv.pdf',
   social: {
     github: 'https://github.com/WildF20',
     linkedin: 'https://www.linkedin.com/in/wildanfebrian',

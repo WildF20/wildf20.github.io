@@ -1,0 +1,39 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1747 >> stream
+BT 48 750 Td
+/F1 18 Tf 0 0 Td (Wildan Febrian) Tj
+/F1 11 Tf 0 -22 Td (Software Engineer | Plan your codes to solve the problem) Tj
+/F1 9 Tf 0 -18 Td (Yogyakarta, Indonesia | wildanfebrian9@gmail.com | github.com/WildF20 | linkedin.com/in/wildanfebrian) Tj
+/F1 11 Tf 0 -28 Td (SUMMARY) Tj
+/F1 9.5 Tf 0 -15 Td (Developer focused on data processing, system integration, and web-based solutions \(Laravel, Vue.js, TypeScript,) Tj
+/F1 9.5 Tf 0 -13 Td (Express.js, Bun, ElysiaJS, Go, Python, SQL Server, PostgreSQL, MongoDB, Redis\).) Tj
+/F1 11 Tf 0 -26 Td (EXPERIENCE) Tj
+/F1 9.5 Tf 0 -15 Td (Backend Engineer - Tamtech International \(Mar 2026 - Present, Yogyakarta\)) Tj
+/F1 9 Tf 0 -13 Td (  TypeScript, Express.js, Node.js, PostgreSQL, MongoDB, JavaScript) Tj
+/F1 9.5 Tf 0 -18 Td (Marketing Manager & Digital Marketing Manager - Bielna Group \(Jul 2025 - Mar 2026\)) Tj
+/F1 9.5 Tf 0 -18 Td (Fullstack Developer & Operations Web Developer - PT ESKA LINK \(Nov 2022 - May 2025, Central Jakarta\)) Tj
+/F1 9 Tf 0 -13 Td (  DevOps & Fullstack for Sales Force Automation \(Laravel, Vue.js, REST APIs, Database Security & Docs\)) Tj
+/F1 9.5 Tf 0 -18 Td (Operations & Digital Marketing Manager - Bielna Group Pharmaceutical & Herbal \(Nov 2020 - Aug 2022\)) Tj
+/F1 9.5 Tf 0 -18 Td (Lab Teaching Assistant & Computer Lab Technician - UMS \(Jan 2019 - Jun 2020, Surakarta\)) Tj
+/F1 11 Tf 0 -26 Td (EDUCATION & CERTIFICATIONS) Tj
+/F1 9.5 Tf 0 -15 Td (S.Kom. Informatics \(GPA 3.46/4.00\) - Universitas Muhammadiyah Surakarta \(Jul 2016 - Nov 2020\)) Tj
+/F1 9 Tf 0 -13 Td (  Thesis: Augmented Reality Applications for Genetic Learning) Tj
+/F1 9 Tf 0 -16 Td (Certifications: CODEPOLITAN \(Android, JS, HTML/CSS\) & Dicoding Indonesia \(Augmented Reality\)) Tj
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002040 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2110
+%%EOF
