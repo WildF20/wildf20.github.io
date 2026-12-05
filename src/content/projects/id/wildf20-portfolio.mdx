@@ -1,0 +1,25 @@
+---
+title: "wildf20.github.io"
+description: "Portofolio pengembang statis dwibahasa (EN/ID) dan blog teknis yang dibangun dengan Astro, Tailwind CSS v4, dan GitHub Actions."
+date: 2026-12-05
+year: "2026"
+lang: id
+translationKey: "wildf20-portfolio"
+role: "Pembuat & Pengembang"
+featured: true
+hasCaseStudy: true
+stack: ["TypeScript", "Astro", "CSS3", "GitHub Actions"]
+repoUrl: "https://github.com/WildF20/wildf20.github.io"
+liveUrl: "https://wildf20.github.io"
+draft: false
+---
+
+## Ringkasan
+
+Situs portofolio pribadi dan publikasi teknis yang dirancang untuk deployment statis penuh di **GitHub Pages**, mendukung Bahasa Inggris (`en`) dan Bahasa Indonesia (`id`) tanpa duplikasi berkas halaman.
+
+## Sorotan Arsitektur
+
+- **Rute i18n Satu Templat:** Menghasilkan rute `/en/*` dan `/id/*` dari satu struktur halaman `[lang]` yang terhubung ke kamus JSON terpusat dan Content Layer bertipe kuat.
+- **Strategi Fallback Tanpa 404:** Artikel atau studi kasus yang baru tersedia dalam satu bahasa tetap ditampilkan rapi di bahasa lain beserta pemberitahuan dan tautan kanonikal yang tepat.
+- **Tema Ganda Minimalis & CI/CD Otomatis:** Menggunakan token Tailwind CSS v4, pewarnaan kode Shiki tema terang/gelap, serta verifikasi `astro check` dan deployment otomatis melalui GitHub Actions.
