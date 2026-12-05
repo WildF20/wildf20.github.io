@@ -23,6 +23,7 @@ This directory contains the Phase 0 architecture, UI/UX research, technical spec
 1. [Minimalist Web Design Trends & Visual Direction](./research/01-minimalist-design-trends.md) — Typography, zinc light/dark palette tokens, whitespace discipline, micro-interactions, language/theme switcher UX, and timeless aesthetic rules.
 2. [Information Architecture & Layout Strategy](./research/02-ia-and-layout-strategy.md) — Multi-page vs. single-page evaluation and section-by-section wireframes for `Home`, `About`, `Projects`, `Blog`, and `Contact`.
 3. [Static Architecture, Tech Stack & i18n Blueprint](./research/03-static-stack-and-i18n.md) — Framework comparison (Astro vs. Next.js Static Export vs. Hugo), bilingual `EN`/`ID` routing & fallback strategy, scalable folder structure, and GitHub Actions CI/CD pipeline.
+4. [Mixed-Media Optional Image UX & Authoring Guide](./research/04-mixed-media-image-ux.md) — UX patterns for mixing image and text-only entries in Blog and Project lists, plus frontmatter and MDX inline image usage.
 
 ### Product Requirements
 4. [Product Requirements Document (PRD)](./prd/product-requirements-document.md) — Product goals, user personas, functional & non-functional requirements, multilingual SEO spec, phased roadmap, and open decisions.

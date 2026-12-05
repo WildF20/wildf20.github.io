@@ -1,7 +1,7 @@
 {
   "site": {
     "role": "Software Engineer",
-    "tagline": "Membangun sistem web yang andal, perkakas developer, dan antarmuka minimalis."
+    "tagline": "Plan your codes to solve the problem — membangun sistem backend, aplikasi web, dan integrasi data yang andal."
   },
   "a11y": {
     "skipToContent": "Langsung ke konten utama",
@@ -35,10 +35,10 @@
       "description": "Portofolio pribadi, studi kasus rekayasa perangkat lunak, dan tulisan teknis oleh {name}."
     },
     "hero": {
-      "availability": "Tersedia untuk peran rekayasa perangkat lunak & konsultasi terpilih",
+      "availability": "Terbuka untuk peluang & kolaborasi · Yogyakarta, ID",
       "greeting": "Halo, saya {name}.",
-      "headline": "Software engineer yang berfokus pada arsitektur web tangguh, antarmuka bersih, dan perkakas yang pragmatis.",
-      "subtext": "Profil placeholder — perbarui bio pribadi, fokus keahlian, dan pekerjaan rekayasa Anda di sini sebelum rilis final.",
+      "headline": "Software Engineer yang berfokus pada pemrosesan data, integrasi sistem, dan solusi web yang terukur.",
+      "subtext": "Plan your codes to solve the problem. Berfokus pada Laravel, Vue.js, TypeScript, Express.js, Bun, ElysiaJS, Go, Python, serta manajemen dan desain basis data.",
       "ctaPrimary": "Lihat Proyek",
       "ctaSecondary": "Baca Blog",
       "ctaAbout": "Tentang Saya"
@@ -67,16 +67,27 @@
       "description": "Latar belakang rekayasa perangkat lunak, pengalaman kerja, daftar teknologi, dan unduhan CV."
     },
     "title": "Tentang",
-    "subtitle": "Latar belakang, prinsip rekayasa, dan perangkat yang saya gunakan sehari-hari.",
+    "subtitle": "Software Engineer berbasis di Yogyakarta, Indonesia — berfokus pada pemrosesan data, integrasi sistem, dan arsitektur web yang andal.",
     "bio": {
       "heading": "Profil",
       "paragraphs": [
-        "Saya adalah software engineer yang berfokus membangun aplikasi web yang cepat dan mudah dirawat, sistem publikasi statis modern, serta API backend yang andal. Ganti biografi placeholder ini dengan kisah pribadi, filosofi kerja, dan fokus domain Anda.",
-        "Di berbagai tim produk dan proyek sumber terbuka, saya memprioritaskan pemodelan data yang jelas, aksesibilitas UI, verifikasi otomatis, dan arsitektur sederhana yang tetap mudah dikelola dalam jangka panjang."
+        "Saya adalah pengembang perangkat lunak dengan fokus kuat pada pemrosesan data, integrasi sistem, dan solusi berbasis web. Saya mendalami Laravel, Vue.js, TypeScript, Express.js, manajemen basis data, serta desain sistem — selalu mengutamakan cara yang efisien, terukur, dan aman dalam membangun maupun mengembangkan aplikasi.",
+        "Di luar tumpukan teknologi utama tersebut, saya aktif menggunakan Bun, ElysiaJS, Go, dan Python untuk memperdalam kapabilitas backend serta mengeksplorasi layanan berperforma tinggi dan otomasi.",
+        "Berpegang pada prinsip 'Plan your codes to solve the problem,' saya senang mengubah tantangan teknis yang kompleks menjadi solusi yang bersih dan andal. Terbuka untuk peluang baru, kolaborasi proyek, maupun berjejaring dengan sesama praktisi teknologi."
       ]
     },
     "experience": {
-      "heading": "Pengalaman & Pendidikan"
+      "heading": "Pengalaman Kerja"
+    },
+    "education": {
+      "heading": "Pendidikan"
+    },
+    "certifications": {
+      "heading": "Lisensi & Sertifikasi",
+      "verify": "Kredensial"
+    },
+    "organizations": {
+      "heading": "Organisasi & Kepemimpinan"
     },
     "skills": {
       "heading": "Kapabilitas & Teknologi",

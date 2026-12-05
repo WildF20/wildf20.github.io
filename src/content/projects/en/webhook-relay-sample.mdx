@@ -1,0 +1,26 @@
+---
+title: "Webhook Relay Engine (Sample)"
+description: "Sample illustrated project demonstrating optional project preview thumbnails on project lists and headline cover diagrams on case study pages."
+date: 2026-12-02
+year: "2026"
+lang: en
+translationKey: "webhook-relay-sample"
+role: "Backend Architecture Sample"
+featured: true
+hasCaseStudy: true
+stack: ["TypeScript", "Bun", "ElysiaJS", "Redis", "PostgreSQL"]
+coverImage: "../../../assets/projects/webhook-relay-cover.png"
+coverAlt: "System preview diagram for the Webhook Relay Engine showing Ingress Verifier, Retry Engine, and Delivery Audit Log."
+coverCaption: "Three-stage architecture blueprint rendered as an optional project headline visual."
+draft: false
+---
+
+> **Sample Illustrated Project:** Replace or remove this sample entry once you add screenshots or diagrams for your own projects. It demonstrates how projects *with* cover images coexist cleanly alongside text-only projects like *Sales Force Automation* and *wildf20.github.io*.
+
+## Architecture Scope
+
+This sample case study illustrates an ingestion and retry relay built with **Bun**, **ElysiaJS**, **Redis Streams**, and **PostgreSQL**:
+
+- **Ingress Signature Guard:** Timing-safe HMAC verification and strict schema checks before enqueuing payloads.
+- **Backoff Scheduler:** Exponential retry delays with jitter and dead-letter replay queues for failed downstream targets.
+- **Delivery Audit Log:** Durable PostgreSQL delivery records enabling trace inspection across retry attempts.

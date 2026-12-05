@@ -1,7 +1,13 @@
 ---
 import TechStack from '../../components/sections/TechStack.astro';
+import Badge from '../../components/ui/Badge.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
-import { experienceTimeline } from '../../data/experience';
+import {
+  certificationsList,
+  educationTimeline,
+  experienceTimeline,
+  organizationsList,
+} from '../../data/experience';
 import { siteConfig } from '../../data/site';
 import { locales, type Locale } from '../../i18n/config';
 import { localePath, t, tArray, withBase } from '../../i18n/utils';
@@ -60,12 +66,52 @@ const alternates: Record<Locale, string> = {
                   {item.role[lang]} &middot;{' '}
                   <span class="font-normal text-muted">{item.organization}</span>
                 </h3>
-                <span class="font-mono text-xs text-muted tabular-nums">
-                  {item.period}
+                <span class="shrink-0 font-mono text-xs text-muted tabular-nums">
+                  {item.period[lang]}
                 </span>
               </div>
               <p class="mt-0.5 font-mono text-xs text-muted">
                 {item.location[lang]}
+                {item.employmentType && ` · ${item.employmentType[lang]}`}
+              </p>
+              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted">
+                {item.highlights[lang].map((bullet) => <li>{bullet}</li>)}
+              </ul>
+              {
+                item.skills && item.skills.length > 0 && (
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    {item.skills.map((skill) => <Badge>{skill}</Badge>)}
+                  </div>
+                )
+              }
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <SectionHeading>{t(lang, 'about.education.heading')}</SectionHeading>
+      <ol class="relative space-y-8 border-l border-border pl-6">
+        {
+          educationTimeline.map((item) => (
+            <li class="relative">
+              <span
+                class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-border bg-canvas"
+                aria-hidden="true"
+              ></span>
+              <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 class="text-base font-semibold text-ink">
+                  {item.role[lang]} &middot;{' '}
+                  <span class="font-normal text-muted">{item.organization}</span>
+                </h3>
+                <span class="shrink-0 font-mono text-xs text-muted tabular-nums">
+                  {item.period[lang]}
+                </span>
+              </div>
+              <p class="mt-0.5 font-mono text-xs text-muted">
+                {item.location[lang]}
+                {item.employmentType && ` · ${item.employmentType[lang]}`}
               </p>
               <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted">
                 {item.highlights[lang].map((bullet) => <li>{bullet}</li>)}
@@ -79,6 +125,51 @@ const alternates: Record<Locale, string> = {
     <section>
       <SectionHeading>{t(lang, 'about.skills.heading')}</SectionHeading>
       <TechStack lang={lang} mode="full" />
+    </section>
+
+    <section>
+      <SectionHeading>{t(lang, 'about.certifications.heading')}</SectionHeading>
+      <ul class="divide-y divide-border rounded-xl border border-border bg-surface shadow-2xs">
+        {
+          certificationsList.map((cert) => (
+            <li class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <div>
+                <h3 class="text-sm font-semibold text-ink">{cert.title}</h3>
+                <p class="mt-0.5 font-mono text-xs text-muted">
+                  {cert.issuer} &middot; {cert.date[lang]} &middot; ID {cert.credentialId}
+                </p>
+              </div>
+              <a
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 font-mono text-xs font-medium text-accent hover:underline"
+              >
+                {t(lang, 'about.certifications.verify')} &#8599;
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <SectionHeading>{t(lang, 'about.organizations.heading')}</SectionHeading>
+      <ul class="divide-y divide-border rounded-xl border border-border bg-surface shadow-2xs">
+        {
+          organizationsList.map((org) => (
+            <li class="flex flex-col gap-1 p-4 sm:flex-row sm:items-baseline sm:justify-between sm:px-5">
+              <div>
+                <h3 class="text-sm font-semibold text-ink">{org.name}</h3>
+                <p class="mt-0.5 text-sm text-muted">{org.role[lang]}</p>
+              </div>
+              <span class="shrink-0 font-mono text-xs text-muted tabular-nums">
+                {org.period[lang]}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="rounded-xl border border-border bg-surface p-6 shadow-2xs">

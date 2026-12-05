@@ -1,0 +1,66 @@
+---
+title: "Designing Reliable Webhook Ingestion Pipelines with Redis & PostgreSQL"
+description: "Sample illustrated article demonstrating headline cover images, blog-list thumbnails, and inline diagrams placed between technical prose."
+date: 2026-12-01
+lang: en
+translationKey: "reliable-webhook-ingestion-pipelines"
+tags: ["backend", "typescript", "redis", "architecture"]
+coverImage: "../../../assets/blog/event-pipeline-cover.png"
+coverAlt: "Architecture diagram showing webhook ingestion through ElysiaJS, Redis Streams, and worker persistence in PostgreSQL."
+coverCaption: "Decoupling fast HTTP acceptance from downstream database writes prevents retry storms."
+draft: false
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import idempotencyFlow from '../../../assets/blog/idempotency-cache-flow.png';
+
+> **Sample Illustrated Article:** This entry demonstrates optional headline images, list thumbnails, and inline diagrams placed between paragraphs alongside text-only blog posts.
+
+Receiving third-party webhooks looks trivial until traffic spikes or a downstream database transaction slows down. If an HTTP endpoint performs heavy writes synchronously before returning `200 OK`, upstream providers time out and trigger cascading retries.
+
+## 1. Acknowledge Fast, Process Asynchronously
+
+A resilient ingestion boundary separates signature verification and fast queuing from business-logic side effects:
+
+- **Verify HMAC signatures early** before parsing deep payloads.
+- **Push raw events into a durable stream** (such as Redis Streams) and reply `202 Accepted` immediately.
+- **Scale worker consumers independently** so database throughput controls backpressure cleanly.
+
+## 2. Enforcing Idempotency Before Persistence
+
+At-least-once delivery means duplicate webhooks are guaranteed to arrive. Before running database mutations, workers acquire a short-lived atomic lock keyed by the provider's event identifier:
+
+<Figure
+  src={idempotencyFlow}
+  alt="Diagram showing Redis SET NX idempotency key check branching into duplicate skip or database commit."
+  caption="Figure 1: Atomic idempotency checks eliminate duplicate side effects during provider retries."
+/>
+
+Using `SET ... NX EX` inside Redis keeps deduplication lock checks atomic and constant-time before opening a relational transaction:
+
+```typescript
+import { Elysia, t } from 'elysia';
+
+export const webhookRoute = new Elysia().post(
+  '/webhooks/events',
+  async ({ body, headers, set }) => {
+    const eventId = headers['x-event-id'];
+    const acquired = await redis.set(`idem:${eventId}`, '1', 'EX', 86400, 'NX');
+
+    if (!acquired) {
+      return { status: 'duplicate_skipped' };
+    }
+
+    await redis.xadd('webhook:stream', '*', 'payload', JSON.stringify(body));
+    set.status = 202;
+    return { status: 'accepted', eventId };
+  },
+  {
+    body: t.Record(t.String(), t.Unknown()),
+  },
+);
+```
+
+## 3. Closing Notes
+
+Pairing a fast HTTP gateway with Redis-backed deduplication keeps ingestion predictable under burst load while leaving relational integrity safely inside PostgreSQL workers.

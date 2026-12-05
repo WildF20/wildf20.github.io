@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
 import TableOfContents from '../components/blog/TableOfContents.astro';
 import TranslationNotice from '../components/blog/TranslationNotice.astro';
 import Badge from '../components/ui/Badge.astro';
@@ -19,7 +20,8 @@ interface Props {
 
 const { lang, item, headings, prevPost, nextPost } = Astro.props;
 const { entry, contentLang, isFallback, alternates } = item;
-const { title, description, date, updatedDate, tags } = entry.data;
+const { title, description, date, updatedDate, tags, coverImage, coverAlt, coverCaption } =
+  entry.data;
 const readingMinutes = estimateReadingTime(entry.body);
 
 const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
@@ -54,6 +56,7 @@ const blogPostingJsonLd = {
   alternates={alternates}
   canonicalOverride={canonicalOverride}
   ogType="article"
+  ogImage={coverImage?.src}
   jsonLd={blogPostingJsonLd}
 >
   <div class="mx-auto max-w-3xl">
@@ -104,6 +107,27 @@ const blogPostingJsonLd = {
         )
       }
     </header>
+
+    {
+      coverImage && (
+        <figure class="mb-8">
+          <Image
+            src={coverImage}
+            alt={coverAlt ?? title}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 768px) 100vw, 768px"
+            class="aspect-[16/9] w-full rounded-xl border border-border bg-surface-subtle object-cover shadow-2xs"
+            loading="eager"
+            decoding="async"
+          />
+          {coverCaption && (
+            <figcaption class="mt-2.5 text-center font-mono text-xs text-muted">
+              {coverCaption}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
 
     {isFallback && <TranslationNotice lang={lang} originalUrl={alternates[contentLang]} />}
 
