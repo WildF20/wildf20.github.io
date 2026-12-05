@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import { locales, type Locale } from '../../../i18n/config';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import { getLocalizedBlogPosts, type BlogEntry, type LocalizedEntry } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths: Array<{
+    params: { lang: Locale; slug: string };
+    props: {
+      item: LocalizedEntry<BlogEntry>;
+      prevPost?: LocalizedEntry<BlogEntry>;
+      nextPost?: LocalizedEntry<BlogEntry>;
+    };
+  }> = [];
+
+  for (const lang of locales) {
+    const posts = await getLocalizedBlogPosts(lang);
+    posts.forEach((item, index) => {
+      const newerPost = index > 0 ? posts[index - 1] : undefined;
+      const olderPost = index < posts.length - 1 ? posts[index + 1] : undefined;
+      paths.push({
+        params: { lang, slug: item.slug },
+        props: {
+          item,
+          prevPost: olderPost,
+          nextPost: newerPost,
+        },
+      });
+    });
+  }
+
+  return paths;
+}
+
+interface Props {
+  item: LocalizedEntry<BlogEntry>;
+  prevPost?: LocalizedEntry<BlogEntry>;
+  nextPost?: LocalizedEntry<BlogEntry>;
+}
+
+const lang = Astro.params.lang as Locale;
+const { item, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(item.entry);
+---
+
+<PostLayout
+  lang={lang}
+  item={item}
+  headings={headings}
+  prevPost={prevPost}
+  nextPost={nextPost}
+>
+  <Content />
+</PostLayout>

@@ -1,0 +1,114 @@
+---
+import Badge from '../../components/ui/Badge.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { experienceTimeline } from '../../data/experience';
+import { siteConfig } from '../../data/site';
+import { skillGroups } from '../../data/skills';
+import { locales, type Locale } from '../../i18n/config';
+import { localePath, t, tArray, withBase } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const lang = Astro.params.lang as Locale;
+const bioParagraphs = tArray(lang, 'about.bio.paragraphs');
+
+const alternates: Record<Locale, string> = {
+  en: localePath('en', 'about'),
+  id: localePath('id', 'about'),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={t(lang, 'about.meta.title', { name: siteConfig.author })}
+  description={t(lang, 'about.meta.description')}
+  alternates={alternates}
+>
+  <div class="mx-auto max-w-3xl space-y-16">
+    <header class="border-b border-border pb-8">
+      <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t(lang, 'about.title')}
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+        {t(lang, 'about.subtitle')}
+      </p>
+    </header>
+
+    <section>
+      <SectionHeading>{t(lang, 'about.bio.heading')}</SectionHeading>
+      <div class="max-w-[68ch] space-y-4 text-base leading-relaxed text-ink/90">
+        {bioParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading>{t(lang, 'about.experience.heading')}</SectionHeading>
+      <ol class="relative space-y-8 border-l border-border pl-6">
+        {
+          experienceTimeline.map((item) => (
+            <li class="relative">
+              <span
+                class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-border bg-canvas"
+                aria-hidden="true"
+              ></span>
+              <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 class="text-base font-semibold text-ink">
+                  {item.role[lang]} &middot;{' '}
+                  <span class="font-normal text-muted">{item.organization}</span>
+                </h3>
+                <span class="font-mono text-xs text-muted tabular-nums">
+                  {item.period}
+                </span>
+              </div>
+              <p class="mt-0.5 font-mono text-xs text-muted">
+                {item.location[lang]}
+              </p>
+              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted">
+                {item.highlights[lang].map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <SectionHeading>{t(lang, 'about.skills.heading')}</SectionHeading>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {
+          skillGroups.map((group) => (
+            <div class="rounded-lg border border-border bg-surface/40 p-5">
+              <h3 class="mb-3 font-mono text-xs font-medium tracking-wider text-muted uppercase">
+                {t(lang, `about.skills.categories.${group.categoryKey}`)}
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
+                {group.items.map((skill) => <Badge>{skill}</Badge>)}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="rounded-lg border border-border bg-surface/40 p-6">
+      <h2 class="text-lg font-semibold text-ink">{t(lang, 'about.resume.heading')}</h2>
+      <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+        {t(lang, 'about.resume.description')}
+      </p>
+      <div class="mt-4">
+        <a
+          href={withBase(siteConfig.resumePath)}
+          download
+          class="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+        >
+          <span>{t(lang, 'about.resume.download')}</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
