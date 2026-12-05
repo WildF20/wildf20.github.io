@@ -8,8 +8,9 @@ const { href, linkLabel } = Astro.props;
 ---
 
 <div class="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
-  <h2 class="font-mono text-xs font-medium tracking-wider text-muted uppercase">
-    <slot />
+  <h2 class="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-muted uppercase">
+    <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+    <span><slot /></span>
   </h2>
   {
     href && linkLabel && (

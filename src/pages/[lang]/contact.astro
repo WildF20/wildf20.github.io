@@ -69,7 +69,7 @@ const profiles = [
 
     <section>
       <SectionHeading>{t(lang, 'contact.emailSection.heading')}</SectionHeading>
-      <div class="rounded-lg border border-border bg-surface/40 p-6">
+      <div class="rounded-xl border border-border bg-surface p-6 shadow-2xs">
         <p class="font-mono text-base font-medium text-ink sm:text-lg">
           {siteConfig.email}
         </p>
@@ -92,7 +92,7 @@ const profiles = [
 
     <section>
       <SectionHeading>{t(lang, 'contact.profilesSection.heading')}</SectionHeading>
-      <ul class="divide-y divide-border rounded-lg border border-border">
+      <ul class="divide-y divide-border rounded-xl border border-border bg-surface shadow-2xs">
         {
           profiles.map((profile) => (
             <li>

@@ -12,30 +12,42 @@
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
   --color-border: var(--border-hairline);
   --color-ink: var(--text-primary);
   --color-muted: var(--text-muted);
   --color-accent: var(--accent-primary);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-secondary: var(--accent-secondary);
 }
 
 :root {
   color-scheme: light;
-  --bg-canvas: #fafafa;
-  --bg-surface: #f4f4f5;
-  --border-hairline: #e4e4e7;
-  --text-primary: #18181b;
-  --text-muted: #52525b;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
   --accent-primary: #4f46e5;
+  --accent-solid: #4f46e5;
+  --accent-solid-hover: #4338ca;
+  --accent-secondary: #0d9488;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #09090b;
-  --bg-surface: #121215;
-  --border-hairline: #27272a;
-  --text-primary: #f4f4f5;
-  --text-muted: #a1a1aa;
+  --bg-canvas: #0b0f19;
+  --bg-surface: #111827;
+  --bg-surface-subtle: #1e293b;
+  --border-hairline: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
   --accent-primary: #818cf8;
+  --accent-solid: #4f46e5;
+  --accent-solid-hover: #6366f1;
+  --accent-secondary: #2dd4bf;
 }
 
 @layer base {
@@ -51,11 +63,17 @@ html.dark {
   body {
     min-height: 100vh;
     background-color: var(--bg-canvas);
+    background-image: radial-gradient(
+      ellipse 80% 22rem at 50% -4rem,
+      color-mix(in srgb, var(--accent-primary) 10%, transparent),
+      transparent 75%
+    );
+    background-repeat: no-repeat;
     color: var(--text-primary);
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+    background-color: color-mix(in srgb, var(--accent-primary) 22%, transparent);
     color: var(--text-primary);
   }
 
@@ -65,6 +83,15 @@ html.dark {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
+}
+
+/* Technology logo icon theming */
+.tech-icon {
+  fill: var(--icon-light);
+}
+
+html.dark .tech-icon {
+  fill: var(--icon-dark);
 }
 
 /* Shiki dual-theme dark mode support */
@@ -95,7 +122,7 @@ html.dark .astro-code span {
   top: 0.625rem;
   right: 0.625rem;
   border: 1px solid var(--border-hairline);
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-surface);
   color: var(--text-muted);
   border-radius: 0.375rem;
   padding: 0.25rem 0.5rem;
@@ -107,7 +134,7 @@ html.dark .astro-code span {
 
 .code-copy-btn:hover {
   color: var(--text-primary);
-  border-color: var(--text-muted);
+  border-color: var(--accent-primary);
 }
 
 /* Swiss Technical Editorial prose overrides */
@@ -121,7 +148,7 @@ html.dark .astro-code span {
   --tw-prose-bullets: var(--text-muted);
   --tw-prose-hr: var(--border-hairline);
   --tw-prose-quotes: var(--text-primary);
-  --tw-prose-quote-borders: var(--border-hairline);
+  --tw-prose-quote-borders: var(--accent-primary);
   --tw-prose-captions: var(--text-muted);
   --tw-prose-code: var(--text-primary);
   --tw-prose-th-borders: var(--border-hairline);
@@ -137,7 +164,7 @@ html.dark .astro-code span {
 .prose :where(code):not(:where(pre code)) {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-subtle);
   border: 1px solid var(--border-hairline);
   border-radius: 0.25rem;
   padding: 0.125rem 0.375rem;

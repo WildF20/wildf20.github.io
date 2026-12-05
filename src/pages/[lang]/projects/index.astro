@@ -58,7 +58,7 @@ const alternates: Record<Locale, string> = {
       archiveProjects.length > 0 && (
         <section>
           <SectionHeading>{t(lang, 'projects.archiveHeading')}</SectionHeading>
-          <ul class="divide-y divide-border rounded-lg border border-border">
+          <ul class="divide-y divide-border rounded-xl border border-border bg-surface shadow-2xs">
             {archiveProjects.map((item) => {
               const { title, description, year, stack, repoUrl, liveUrl, hasCaseStudy } =
                 item.entry.data;
