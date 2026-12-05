@@ -1,7 +1,7 @@
 {
   "site": {
     "role": "Software Engineer",
-    "tagline": "Building reliable web systems, developer tooling, and minimalist interfaces."
+    "tagline": "Plan your codes to solve the problem — building reliable backend systems, web applications, and data integrations."
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -35,10 +35,10 @@
       "description": "Personal portfolio, engineering case studies, and technical writing by {name}."
     },
     "hero": {
-      "availability": "Available for select engineering roles & consulting",
+      "availability": "Open to opportunities & collaborations · Yogyakarta, ID",
       "greeting": "Hi, I'm {name}.",
-      "headline": "Software engineer focused on resilient web architecture, clean interfaces, and pragmatic tooling.",
-      "subtext": "Placeholder profile — update your personal bio, focus areas, and current engineering work here before launch.",
+      "headline": "Software Engineer focused on data processing, system integration, and scalable web solutions.",
+      "subtext": "Plan your codes to solve the problem. Specializing in Laravel, Vue.js, TypeScript, Express.js, Bun, ElysiaJS, Go, Python, and database architecture.",
       "ctaPrimary": "View Projects",
       "ctaSecondary": "Read Blog",
       "ctaAbout": "About Me"
@@ -67,16 +67,20 @@
       "description": "Engineering background, work experience, technical stack, and downloadable resume."
     },
     "title": "About",
-    "subtitle": "Background, engineering principles, and the tools I work with daily.",
+    "subtitle": "Software Engineer based in Yogyakarta, Indonesia — focused on data processing, system integration, and reliable web architecture.",
     "bio": {
       "heading": "Profile",
       "paragraphs": [
-        "I am a software engineer focused on building fast, maintainable web applications, static-first publishing systems, and reliable backend APIs. Replace this placeholder biography with your personal story, engineering philosophy, and domain highlights.",
-        "Across product teams and open-source work, I prioritize clear data modeling, accessible UI engineering, automated verification, and simple architectures that stay easy to maintain years after shipping."
+        "I'm a developer with a strong focus on data processing, system integration, and web-based solutions. I specialize in Laravel, Vue.js, TypeScript, Express.js, database management, and system design — always seeking efficient, scalable, and secure ways to build and improve applications.",
+        "Beyond my core stack, I actively build with Bun, ElysiaJS, Go, and Python to deepen my backend capabilities and explore high-performance services and automation.",
+        "Guided by the motto 'Plan your codes to solve the problem,' I enjoy turning complex challenges into clean, reliable solutions and continuously pushing myself in a fast-evolving tech landscape. Always open to new opportunities, collaborations, or connecting with like-minded professionals."
       ]
     },
     "experience": {
-      "heading": "Experience & Education"
+      "heading": "Experience"
+    },
+    "education": {
+      "heading": "Education"
     },
     "skills": {
       "heading": "Capabilities & Stack",
