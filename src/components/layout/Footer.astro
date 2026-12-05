@@ -1,0 +1,47 @@
+---
+import { siteConfig } from '../../data/site';
+import type { Locale } from '../../i18n/config';
+import { localePath, t } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-border">
+  <div class="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span>&copy; {currentYear} {siteConfig.author}. {t(lang, 'footer.rights')}</span>
+      <span class="hidden sm:inline" aria-hidden="true">&middot;</span>
+      <span>{t(lang, 'footer.builtWith')}</span>
+    </div>
+
+    <div class="flex items-center gap-4 font-mono">
+      <a
+        href={siteConfig.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-ink"
+      >
+        {t(lang, 'contact.profilesSection.github')}
+      </a>
+      <a
+        href={siteConfig.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-ink"
+      >
+        {t(lang, 'contact.profilesSection.linkedin')}
+      </a>
+      <a
+        href={localePath(lang, 'rss.xml')}
+        class="transition-colors hover:text-ink"
+      >
+        {t(lang, 'footer.rss')}
+      </a>
+    </div>
+  </div>
+</footer>

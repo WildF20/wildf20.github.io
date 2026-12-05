@@ -1,0 +1,106 @@
+---
+import TranslationNotice from '../components/blog/TranslationNotice.astro';
+import Badge from '../components/ui/Badge.astro';
+import { siteConfig } from '../data/site';
+import type { Locale } from '../i18n/config';
+import { localePath, t } from '../i18n/utils';
+import type { LocalizedEntry, ProjectEntry } from '../lib/content';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  lang: Locale;
+  item: LocalizedEntry<ProjectEntry>;
+}
+
+const { lang, item } = Astro.props;
+const { entry, contentLang, isFallback, alternates } = item;
+const { title, description, year, role, stack, repoUrl, liveUrl } = entry.data;
+
+const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
+const canonicalOverride = isFallback
+  ? new URL(alternates[contentLang], siteBase).toString()
+  : undefined;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} — ${siteConfig.author}`}
+  description={description}
+  alternates={alternates}
+  canonicalOverride={canonicalOverride}
+>
+  <div class="mx-auto max-w-3xl">
+    <div class="mb-8">
+      <a
+        href={localePath(lang, 'projects')}
+        class="group inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-ink"
+      >
+        <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">&larr;</span>
+        <span>{t(lang, 'projects.backToProjects')}</span>
+      </a>
+    </div>
+
+    <header class="mb-10 border-b border-border pb-8">
+      <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {title}
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+        {description}
+      </p>
+
+      <dl class="mt-6 grid grid-cols-2 gap-4 rounded-lg border border-border bg-surface/40 p-4 text-sm sm:grid-cols-4">
+        <div>
+          <dt class="font-mono text-xs text-muted">{t(lang, 'projects.metaLabels.year')}</dt>
+          <dd class="mt-1 font-mono text-ink tabular-nums">{year}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs text-muted">{t(lang, 'projects.metaLabels.role')}</dt>
+          <dd class="mt-1 text-ink">{role}</dd>
+        </div>
+        <div class="col-span-2">
+          <dt class="font-mono text-xs text-muted">{t(lang, 'projects.metaLabels.links')}</dt>
+          <dd class="mt-1 flex flex-wrap gap-3 font-mono text-xs">
+            {
+              repoUrl && (
+                <a
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent hover:underline"
+                >
+                  {t(lang, 'projects.repoLink')} &#8599;
+                </a>
+              )
+            }
+            {
+              liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent hover:underline"
+                >
+                  {t(lang, 'projects.liveLink')} &#8599;
+                </a>
+              )
+            }
+          </dd>
+        </div>
+      </dl>
+
+      {
+        stack.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {stack.map((tech) => <Badge>{tech}</Badge>)}
+          </div>
+        )
+      }
+    </header>
+
+    {isFallback && <TranslationNotice lang={lang} originalUrl={alternates[contentLang]} />}
+
+    <article lang={contentLang} class="prose prose-zinc dark:prose-invert max-w-none">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

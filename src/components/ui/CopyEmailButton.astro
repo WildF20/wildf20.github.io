@@ -1,0 +1,77 @@
+---
+import type { Locale } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+
+interface Props {
+  email: string;
+  lang: Locale;
+}
+
+const { email, lang } = Astro.props;
+const copyLabel = t(lang, 'contact.emailSection.copyButton');
+const copiedLabel = t(lang, 'contact.emailSection.copiedButton');
+const copiedAnnouncement = t(lang, 'contact.emailSection.copiedAnnouncement');
+---
+
+<div class="inline-flex flex-wrap items-center gap-3">
+  <button
+    type="button"
+    data-copy-email={email}
+    data-copy-label={copyLabel}
+    data-copied-label={copiedLabel}
+    data-copied-announcement={copiedAnnouncement}
+    class="inline-flex items-center gap-2 rounded-md border border-border bg-ink px-4 py-2 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+  >
+    <svg
+      class="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+    <span data-copy-text>{copyLabel}</span>
+  </button>
+
+  <span
+    data-copy-status
+    aria-live="polite"
+    class="sr-only"
+  ></span>
+</div>
+
+<script>
+  function initCopyEmailButtons() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail || '';
+        const copyLabel = btn.dataset.copyLabel || '';
+        const copiedLabel = btn.dataset.copiedLabel || '';
+        const announcement = btn.dataset.copiedAnnouncement || '';
+        const textSpan = btn.querySelector<HTMLElement>('[data-copy-text]');
+        const statusEl = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+
+        try {
+          await navigator.clipboard.writeText(email);
+          if (textSpan) textSpan.textContent = copiedLabel;
+          if (statusEl) statusEl.textContent = announcement;
+          window.setTimeout(() => {
+            if (textSpan) textSpan.textContent = copyLabel;
+            if (statusEl) statusEl.textContent = '';
+          }, 2200);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+  }
+  initCopyEmailButtons();
+</script>

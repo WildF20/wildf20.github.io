@@ -1,0 +1,25 @@
+---
+interface Props {
+  href?: string;
+  linkLabel?: string;
+}
+
+const { href, linkLabel } = Astro.props;
+---
+
+<div class="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3">
+  <h2 class="font-mono text-xs font-medium tracking-wider text-muted uppercase">
+    <slot />
+  </h2>
+  {
+    href && linkLabel && (
+      <a
+        href={href}
+        class="group inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-ink"
+      >
+        <span>{linkLabel}</span>
+        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+      </a>
+    )
+  }
+</div>
