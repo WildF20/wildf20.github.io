@@ -43,6 +43,10 @@
       "ctaSecondary": "Read Blog",
       "ctaAbout": "About Me"
     },
+    "techStack": {
+      "title": "Skills & Tech Stack",
+      "viewAbout": "More about me"
+    },
     "featuredProjects": {
       "title": "Selected Projects",
       "viewAll": "View all projects"

@@ -43,6 +43,10 @@
       "ctaSecondary": "Baca Blog",
       "ctaAbout": "Tentang Saya"
     },
+    "techStack": {
+      "title": "Keahlian & Teknologi",
+      "viewAbout": "Tentang saya"
+    },
     "featuredProjects": {
       "title": "Proyek Pilihan",
       "viewAll": "Lihat semua proyek"

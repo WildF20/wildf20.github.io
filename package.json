@@ -22,6 +22,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
+    "simple-icons": "^16.39.0",
     "typescript": "^6.0.3"
   }
 }

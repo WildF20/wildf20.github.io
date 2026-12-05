@@ -1,9 +1,8 @@
 ---
-import Badge from '../../components/ui/Badge.astro';
+import TechStack from '../../components/sections/TechStack.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import { experienceTimeline } from '../../data/experience';
 import { siteConfig } from '../../data/site';
-import { skillGroups } from '../../data/skills';
 import { locales, type Locale } from '../../i18n/config';
 import { localePath, t, tArray, withBase } from '../../i18n/utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -79,23 +78,10 @@ const alternates: Record<Locale, string> = {
 
     <section>
       <SectionHeading>{t(lang, 'about.skills.heading')}</SectionHeading>
-      <div class="grid gap-6 sm:grid-cols-2">
-        {
-          skillGroups.map((group) => (
-            <div class="rounded-lg border border-border bg-surface/40 p-5">
-              <h3 class="mb-3 font-mono text-xs font-medium tracking-wider text-muted uppercase">
-                {t(lang, `about.skills.categories.${group.categoryKey}`)}
-              </h3>
-              <div class="flex flex-wrap gap-1.5">
-                {group.items.map((skill) => <Badge>{skill}</Badge>)}
-              </div>
-            </div>
-          ))
-        }
-      </div>
+      <TechStack lang={lang} />
     </section>
 
-    <section class="rounded-lg border border-border bg-surface/40 p-6">
+    <section class="rounded-xl border border-border bg-surface p-6 shadow-2xs">
       <h2 class="text-lg font-semibold text-ink">{t(lang, 'about.resume.heading')}</h2>
       <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
         {t(lang, 'about.resume.description')}
@@ -104,7 +90,7 @@ const alternates: Record<Locale, string> = {
         <a
           href={withBase(siteConfig.resumePath)}
           download
-          class="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+          class="inline-flex items-center gap-2 rounded-md bg-accent-solid px-4 py-2 text-sm font-medium text-white shadow-2xs transition-colors hover:bg-accent-solid-hover"
         >
           <span>{t(lang, 'about.resume.download')}</span>
         </a>

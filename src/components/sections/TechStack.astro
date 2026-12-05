@@ -1,0 +1,44 @@
+---
+import { skillGroups } from '../../data/skills';
+import type { Locale } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="grid gap-4 sm:grid-cols-2">
+  {
+    skillGroups.map((group) => (
+      <div class="rounded-xl border border-border bg-surface p-5 shadow-2xs">
+        <h3 class="mb-3.5 font-mono text-xs font-medium tracking-wider text-muted uppercase">
+          {t(lang, `about.skills.categories.${group.categoryKey}`)}
+        </h3>
+        <ul class="flex flex-wrap gap-2">
+          {group.items.map((item) => (
+            <li class="inline-flex items-center gap-2 rounded-md border border-border bg-surface-subtle/75 px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/45 hover:bg-surface">
+              <svg
+                viewBox="0 0 24 24"
+                class="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              >
+                {item.badgeBg && (
+                  <rect x="1.5" y="1.5" width="21" height="21" rx="2" fill={item.badgeBg} />
+                )}
+                <path
+                  d={item.svgPath}
+                  class="tech-icon"
+                  style={`--icon-light:${item.colorLight};--icon-dark:${item.colorDark}`}
+                />
+              </svg>
+              <span>{item.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
