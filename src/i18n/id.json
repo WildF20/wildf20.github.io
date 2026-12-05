@@ -82,6 +82,13 @@
     "education": {
       "heading": "Pendidikan"
     },
+    "certifications": {
+      "heading": "Lisensi & Sertifikasi",
+      "verify": "Kredensial"
+    },
+    "organizations": {
+      "heading": "Organisasi & Kepemimpinan"
+    },
     "skills": {
       "heading": "Kapabilitas & Teknologi",
       "categories": {

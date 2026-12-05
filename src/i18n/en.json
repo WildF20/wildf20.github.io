@@ -82,6 +82,13 @@
     "education": {
       "heading": "Education"
     },
+    "certifications": {
+      "heading": "Licenses & Certifications",
+      "verify": "Verify"
+    },
+    "organizations": {
+      "heading": "Organizations & Volunteering"
+    },
     "skills": {
       "heading": "Capabilities & Stack",
       "categories": {
