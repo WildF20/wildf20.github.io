@@ -1,0 +1,66 @@
+---
+title: "Merancang Pipeline Ingestion Webhook yang Andal dengan Redis & PostgreSQL"
+description: "Contoh artikel bergambar yang mendemonstrasikan gambar sampul utama, thumbnail daftar blog, dan diagram di antara paragraf."
+date: 2026-12-01
+lang: id
+translationKey: "reliable-webhook-ingestion-pipelines"
+tags: ["backend", "typescript", "redis", "arsitektur"]
+coverImage: "../../../assets/blog/event-pipeline-cover.png"
+coverAlt: "Diagram arsitektur ingestion webhook melalui ElysiaJS, Redis Streams, dan worker ke PostgreSQL."
+coverCaption: "Memisahkan respons HTTP cepat dari penulisan basis data mencegah badai retry."
+draft: false
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import idempotencyFlow from '../../../assets/blog/idempotency-cache-flow.png';
+
+> **Contoh Artikel Bergambar:** Tulisan ini mendemonstrasikan dukungan gambar sampul utama, thumbnail daftar artikel, serta diagram di antara teks berdampingan dengan artikel berbasis teks saja.
+
+Menerima webhook pihak ketiga sering tampak sederhana hingga lonjakan trafik terjadi atau transaksi basis data melambat. Ketika endpoint HTTP melakukan penulisan berat secara sinkron sebelum membalas `200 OK`, penyedia webhook akan mengalami *timeout* dan memicu pengiriman ulang beruntun.
+
+## 1. Balas Cepat, Proses Secara Asinkron
+
+Batas ingestion yang tangguh memisahkan validasi tanda tangan dan antrean cepat dari eksekusi logika bisnis:
+
+- **Validasi tanda tangan HMAC sejak awal** sebelum memproses payload lebih jauh.
+- **Dorong event mentah ke stream yang persisten** (seperti Redis Streams) dan langsung kembalikan `202 Accepted`.
+- **Skalakan worker secara terpisah** agar kapasitas basis data mengendalikan beban secara terkontrol.
+
+## 2. Menjaga Idempotensi Sebelum Penyimpanan
+
+Pengiriman *at-least-once* membuat duplikasi webhook pasti terjadi. Sebelum menjalankan mutasi basis data, worker mengambil kunci atomik berdasarkan pengenal event dari penyedia:
+
+<Figure
+  src={idempotencyFlow}
+  alt="Diagram alur pengecekan kunci idempotensi Redis SET NX menuju cabang lewati duplikat atau commit basis data."
+  caption="Gambar 1: Pengecekan idempotensi atomik mencegah efek samping ganda saat webhook dikirim ulang."
+/>
+
+Penggunaan perintah `SET ... NX EX` pada Redis menjaga pengecekan kunci duplikat tetap atomik sebelum membuka transaksi relasional:
+
+```typescript
+import { Elysia, t } from 'elysia';
+
+export const webhookRoute = new Elysia().post(
+  '/webhooks/events',
+  async ({ body, headers, set }) => {
+    const eventId = headers['x-event-id'];
+    const acquired = await redis.set(`idem:${eventId}`, '1', 'EX', 86400, 'NX');
+
+    if (!acquired) {
+      return { status: 'duplicate_skipped' };
+    }
+
+    await redis.xadd('webhook:stream', '*', 'payload', JSON.stringify(body));
+    set.status = 202;
+    return { status: 'accepted', eventId };
+  },
+  {
+    body: t.Record(t.String(), t.Unknown()),
+  },
+);
+```
+
+## 3. Penutup
+
+Memadukan gateway HTTP yang ringkas dengan deduplikasi berbasis Redis menjaga proses ingestion tetap stabil di tengah lonjakan trafik, sementara integritas data relasional tetap terjaga di sisi worker PostgreSQL.

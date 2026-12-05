@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
 import { localeLabels } from '../../i18n/config';
 import { localePath, t } from '../../i18n/utils';
@@ -12,81 +13,118 @@ interface Props {
 
 const { item, lang } = Astro.props;
 const { entry, slug, contentLang, isFallback } = item;
-const { title, description, year, stack, repoUrl, liveUrl, hasCaseStudy } = entry.data;
+const { title, description, year, stack, repoUrl, liveUrl, hasCaseStudy, coverImage, coverAlt } =
+  entry.data;
 const caseStudyHref = localePath(lang, `projects/${slug}`);
 ---
 
-<article class="flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-2xs transition-colors hover:border-accent/45">
-  <div>
-    <div class="mb-2 flex items-center justify-between gap-2">
-      <span class="font-mono text-xs text-muted tabular-nums">{year}</span>
-      {
-        isFallback && (
-          <Badge>{t(lang, 'blog.onlyInLang', { lang: localeLabels[contentLang] })}</Badge>
-        )
-      }
+<article class="group rounded-xl border border-border bg-surface p-5 shadow-2xs transition-colors hover:border-accent/45 sm:p-6">
+  <div class:list={[coverImage ? 'grid gap-5 md:grid-cols-[1fr_260px] md:items-center md:gap-6' : '']}>
+    <div class="flex min-w-0 flex-col justify-between">
+      <div>
+        <div class="mb-2 flex items-center gap-2.5">
+          <span class="font-mono text-xs text-muted tabular-nums">{year}</span>
+          {
+            isFallback && (
+              <Badge>{t(lang, 'blog.onlyInLang', { lang: localeLabels[contentLang] })}</Badge>
+            )
+          }
+        </div>
+
+        <h3 class="text-base font-semibold tracking-tight text-ink sm:text-lg">
+          {
+            hasCaseStudy ? (
+              <a href={caseStudyHref} class="transition-colors hover:text-accent">
+                {title}
+              </a>
+            ) : (
+              title
+            )
+          }
+        </h3>
+
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+          {description}
+        </p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="flex flex-wrap gap-1.5">
+          {stack.slice(0, 4).map((tech) => <Badge>{tech}</Badge>)}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 border-t border-border pt-3 text-xs font-medium">
+          {
+            hasCaseStudy && (
+              <a
+                href={caseStudyHref}
+                class="group/link inline-flex items-center gap-1 text-ink transition-colors hover:text-accent"
+              >
+                <span>{t(lang, 'projects.readCaseStudy')}</span>
+                <span class="transition-transform group-hover/link:translate-x-0.5" aria-hidden="true">&rarr;</span>
+              </a>
+            )
+          }
+          {
+            repoUrl && (
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-0.5 text-muted transition-colors hover:text-ink"
+              >
+                <span>{t(lang, 'projects.repoLink')}</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            )
+          }
+          {
+            liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-0.5 text-muted transition-colors hover:text-ink"
+              >
+                <span>{t(lang, 'projects.liveLink')}</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
     </div>
 
-    <h3 class="text-base font-semibold tracking-tight text-ink">
-      {
-        hasCaseStudy ? (
-          <a href={caseStudyHref} class="transition-colors hover:text-accent">
-            {title}
-          </a>
-        ) : (
-          title
-        )
-      }
-    </h3>
-
-    <p class="mt-2 text-sm leading-relaxed text-muted">
-      {description}
-    </p>
-  </div>
-
-  <div class="mt-5 space-y-4">
-    <div class="flex flex-wrap gap-1.5">
-      {stack.slice(0, 4).map((tech) => <Badge>{tech}</Badge>)}
-    </div>
-
-    <div class="flex flex-wrap items-center gap-4 border-t border-border pt-3 text-xs font-medium">
-      {
-        hasCaseStudy && (
-          <a
-            href={caseStudyHref}
-            class="group inline-flex items-center gap-1 text-ink transition-colors hover:text-accent"
-          >
-            <span>{t(lang, 'projects.readCaseStudy')}</span>
-            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
-          </a>
-        )
-      }
-      {
-        repoUrl && (
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-0.5 text-muted transition-colors hover:text-ink"
-          >
-            <span>{t(lang, 'projects.repoLink')}</span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-        )
-      }
-      {
-        liveUrl && (
-          <a
-            href={liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-0.5 text-muted transition-colors hover:text-ink"
-          >
-            <span>{t(lang, 'projects.liveLink')}</span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-        )
-      }
-    </div>
+    {
+      coverImage && (
+        <div class="order-first overflow-hidden rounded-lg border border-border bg-surface-subtle md:order-last">
+          {
+            hasCaseStudy ? (
+              <a href={caseStudyHref} class="block">
+                <Image
+                  src={coverImage}
+                  alt={coverAlt ?? title}
+                  width={560}
+                  height={350}
+                  class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            ) : (
+              <Image
+                src={coverImage}
+                alt={coverAlt ?? title}
+                width={560}
+                height={350}
+                class="aspect-[16/10] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            )
+          }
+        </div>
+      )
+    }
   </div>
 </article>

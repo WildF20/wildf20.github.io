@@ -1,0 +1,26 @@
+---
+title: "Webhook Relay Engine (Contoh)"
+description: "Contoh proyek bergambar untuk mendemonstrasikan thumbnail pratinjau opsional pada daftar proyek dan gambar sampul studi kasus."
+date: 2026-12-02
+year: "2026"
+lang: id
+translationKey: "webhook-relay-sample"
+role: "Contoh Arsitektur Backend"
+featured: true
+hasCaseStudy: true
+stack: ["TypeScript", "Bun", "ElysiaJS", "Redis", "PostgreSQL"]
+coverImage: "../../../assets/projects/webhook-relay-cover.png"
+coverAlt: "Diagram sistem Webhook Relay Engine yang menampilkan Ingress Verifier, Retry Engine, dan Delivery Audit Log."
+coverCaption: "Cetak biru arsitektur tiga tahap sebagai gambar sampul opsional pada halaman proyek."
+draft: false
+---
+
+> **Contoh Proyek Bergambar:** Ganti atau hapus entri contoh ini setelah Anda menambahkan tangkapan layar atau diagram untuk proyek Anda sendiri. Contoh ini menunjukkan bagaimana proyek *dengan* gambar sampul tampil seimbang bersama proyek tanpa gambar seperti *Platform Sales Force Automation* dan *wildf20.github.io*.
+
+## Ruang Lingkup Arsitektur
+
+Studi kasus contoh ini menggambarkan layanan relai webhook berbasis **Bun**, **ElysiaJS**, **Redis Streams**, dan **PostgreSQL**:
+
+- **Penjaga Tanda Tangan Ingress:** Verifikasi HMAC yang aman serta validasi skema ketat sebelum payload masuk ke antrean.
+- **Penjadwal Retry:** Jeda ulang eksponensial dengan *jitter* dan antrean *dead-letter* untuk pemutaran ulang pengiriman yang gagal.
+- **Log Audit Pengiriman:** Pencatatan status pengiriman di PostgreSQL untuk memudahkan pelacakan setiap percobaan ulang.

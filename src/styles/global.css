@@ -174,6 +174,34 @@ html.dark .astro-code span {
   margin: 0;
 }
 
+.prose :where(img) {
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  background-color: var(--bg-surface-subtle);
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+  width: 100%;
+  height: auto;
+}
+
+.prose :where(figure) {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.prose :where(figure img) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose :where(figcaption) {
+  margin-top: 0.625rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
