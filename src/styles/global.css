@@ -210,7 +210,7 @@ html.dark .astro-code span {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: tech-marquee 32s linear infinite;
+  animation: tech-marquee 38s linear infinite;
 }
 
 @media (min-width: 640px) {
