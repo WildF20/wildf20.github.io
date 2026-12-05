@@ -1,0 +1,186 @@
+{
+  "site": {
+    "role": "Software Engineer",
+    "tagline": "Membangun sistem web yang andal, perkakas developer, dan antarmuka minimalis."
+  },
+  "a11y": {
+    "skipToContent": "Langsung ke konten utama",
+    "primaryNav": "Navigasi utama",
+    "mobileNav": "Navigasi seluler",
+    "openMenu": "Buka menu navigasi",
+    "languageSwitcher": "Pengalih bahasa",
+    "switchToLanguage": "Ganti bahasa ke {language}",
+    "toggleTheme": "Ganti tema warna",
+    "breadcrumb": "Navigasi jejak"
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "projects": "Proyek",
+    "blog": "Blog",
+    "contact": "Kontak"
+  },
+  "theme": {
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi.",
+    "builtWith": "Situs statis dibangun dengan Astro.",
+    "rss": "Umpan RSS"
+  },
+  "home": {
+    "meta": {
+      "title": "{name} — Software Engineer",
+      "description": "Portofolio pribadi, studi kasus rekayasa perangkat lunak, dan tulisan teknis oleh {name}."
+    },
+    "hero": {
+      "availability": "Tersedia untuk peran rekayasa perangkat lunak & konsultasi terpilih",
+      "greeting": "Halo, saya {name}.",
+      "headline": "Software engineer yang berfokus pada arsitektur web tangguh, antarmuka bersih, dan perkakas yang pragmatis.",
+      "subtext": "Profil placeholder — perbarui bio pribadi, fokus keahlian, dan pekerjaan rekayasa Anda di sini sebelum rilis final.",
+      "ctaPrimary": "Lihat Proyek",
+      "ctaSecondary": "Baca Blog",
+      "ctaAbout": "Tentang Saya"
+    },
+    "techStack": {
+      "title": "Keahlian & Teknologi",
+      "viewAbout": "Tentang saya"
+    },
+    "featuredProjects": {
+      "title": "Proyek Pilihan",
+      "viewAll": "Lihat semua proyek"
+    },
+    "recentPosts": {
+      "title": "Tulisan Terbaru",
+      "viewAll": "Baca semua artikel"
+    },
+    "bottomCta": {
+      "title": "Mari berkolaborasi",
+      "description": "Tertarik berkolaborasi dalam pengembangan produk, tinjauan arsitektur, atau peluang peran teknis? Hubungi saya langsung kapan saja.",
+      "button": "Hubungi Saya"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Tentang — {name}",
+      "description": "Latar belakang rekayasa perangkat lunak, pengalaman kerja, daftar teknologi, dan unduhan CV."
+    },
+    "title": "Tentang",
+    "subtitle": "Latar belakang, prinsip rekayasa, dan perangkat yang saya gunakan sehari-hari.",
+    "bio": {
+      "heading": "Profil",
+      "paragraphs": [
+        "Saya adalah software engineer yang berfokus membangun aplikasi web yang cepat dan mudah dirawat, sistem publikasi statis modern, serta API backend yang andal. Ganti biografi placeholder ini dengan kisah pribadi, filosofi kerja, dan fokus domain Anda.",
+        "Di berbagai tim produk dan proyek sumber terbuka, saya memprioritaskan pemodelan data yang jelas, aksesibilitas UI, verifikasi otomatis, dan arsitektur sederhana yang tetap mudah dikelola dalam jangka panjang."
+      ]
+    },
+    "experience": {
+      "heading": "Pengalaman & Pendidikan"
+    },
+    "skills": {
+      "heading": "Kapabilitas & Teknologi",
+      "categories": {
+        "languages": "Bahasa Pemrograman",
+        "frontend": "Frontend & UI",
+        "backend": "Backend & Data",
+        "devops": "Infrastruktur & Perkakas"
+      }
+    },
+    "resume": {
+      "heading": "Daftar Riwayat Hidup",
+      "description": "Unduh ringkasan PDF mengenai pengalaman kerja, pendidikan, dan karya teknis pilihan.",
+      "download": "Unduh CV (PDF)"
+    }
+  },
+  "projects": {
+    "meta": {
+      "title": "Proyek — {name}",
+      "description": "Studi kasus rekayasa pilihan, pustaka sumber terbuka, dan eksperimen teknis."
+    },
+    "title": "Proyek",
+    "subtitle": "Sistem produksi pilihan, studi kasus arsitektur, dan utilitas sumber terbuka.",
+    "featuredHeading": "Studi Kasus Unggulan",
+    "archiveHeading": "Sumber Terbuka & Eksperimen",
+    "readCaseStudy": "Baca studi kasus",
+    "repoLink": "Kode",
+    "liveLink": "Demo",
+    "backToProjects": "Kembali ke semua proyek",
+    "metaLabels": {
+      "year": "Tahun",
+      "role": "Peran",
+      "stack": "Teknologi",
+      "links": "Tautan"
+    },
+    "empty": "Belum ada proyek yang dipublikasikan."
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog — {name}",
+      "description": "Catatan teknis seputar arsitektur frontend, sistem statis, internasionalisasi, dan performa web."
+    },
+    "title": "Blog",
+    "subtitle": "Esai teknis, catatan arsitektur, dan tulisan praktis seputar rekayasa perangkat lunak.",
+    "rssLink": "Berlangganan via RSS",
+    "readingTime": "{minutes} mnt baca",
+    "publishedOn": "Diterbitkan",
+    "updatedOn": "Diperbarui",
+    "toc": "Daftar isi",
+    "backToBlog": "Kembali ke semua artikel",
+    "previousPost": "Artikel sebelumnya",
+    "nextPost": "Artikel berikutnya",
+    "copyCode": "Salin",
+    "copiedCode": "Tersalin!",
+    "onlyInLang": "Hanya {lang}",
+    "translationNotice": {
+      "title": "Terjemahan belum tersedia",
+      "body": "Tulisan ini belum tersedia dalam Bahasa Indonesia. Menampilkan versi asli Bahasa Inggris di bawah ini.",
+      "viewOriginal": "Lihat URL asli Bahasa Inggris"
+    },
+    "empty": "Belum ada artikel yang dipublikasikan."
+  },
+  "contact": {
+    "meta": {
+      "title": "Kontak — {name}",
+      "description": "Saluran kontak langsung, alamat email, dan profil pengembang."
+    },
+    "title": "Kontak",
+    "subtitle": "Hanya saluran langsung—tanpa formulir, tanpa pelacak. Hubungi melalui email atau terhubung di platform di bawah ini.",
+    "emailSection": {
+      "heading": "Email Langsung",
+      "description": "Terbaik untuk peluang kerja, diskusi konsultasi, atau kolaborasi teknis.",
+      "copyButton": "Salin email",
+      "copiedButton": "Tersalin!",
+      "copiedAnnouncement": "Alamat email berhasil disalin ke papan klip.",
+      "openMailClient": "Buka di aplikasi email"
+    },
+    "profilesSection": {
+      "heading": "Profil & Umpan",
+      "github": "GitHub",
+      "githubDesc": "Repositori sumber terbuka, eksperimen, dan kontribusi kode.",
+      "linkedin": "LinkedIn",
+      "linkedinDesc": "Riwayat kerja, rekomendasi, dan pembaruan profesional.",
+      "x": "X / Twitter",
+      "xDesc": "Catatan singkat rekayasa dan utas arsitektur web.",
+      "rss": "Umpan RSS",
+      "rssDesc": "Berlangganan artikel teknis terbaru dalam Bahasa Inggris atau Indonesia."
+    }
+  },
+  "rss": {
+    "title": "{name} — Blog Teknis ({lang})",
+    "description": "Artikel terbaru seputar rekayasa perangkat lunak, arsitektur web statis, dan desain sistem."
+  },
+  "notFound": {
+    "meta": {
+      "title": "404 — Halaman Tidak Ditemukan",
+      "description": "Halaman yang Anda cari tidak ditemukan."
+    },
+    "code": "404",
+    "titleEn": "Page not found",
+    "titleId": "Halaman tidak ditemukan",
+    "descriptionEn": "The URL you visited does not exist or may have moved.",
+    "descriptionId": "URL yang Anda kunjungi tidak tersedia atau telah dipindahkan.",
+    "homeEn": "Go to English Home",
+    "homeId": "Ke Beranda Indonesia"
+  }
+}

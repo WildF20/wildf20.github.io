@@ -1,0 +1,118 @@
+---
+import { siteConfig } from '../../data/site';
+import type { Locale } from '../../i18n/config';
+import { localePath, t, withBase } from '../../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  lang: Locale;
+  alternates: Record<Locale, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const navItems = [
+  { key: 'home', href: localePath(lang, '/'), isHome: true },
+  { key: 'about', href: localePath(lang, 'about'), isHome: false },
+  { key: 'projects', href: localePath(lang, 'projects'), isHome: false },
+  { key: 'blog', href: localePath(lang, 'blog'), isHome: false },
+  { key: 'contact', href: localePath(lang, 'contact'), isHome: false },
+] as const;
+
+function isNavActive(href: string, isHome: boolean): boolean {
+  const normalizedHref = href.replace(/\/+$/, '') || '/';
+  const rootPath = withBase('/').replace(/\/+$/, '') || '/';
+  if (isHome) {
+    return currentPath === normalizedHref || (lang === 'en' && currentPath === rootPath);
+  }
+  return currentPath === normalizedHref || currentPath.startsWith(`${normalizedHref}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-t-2 border-t-accent border-b border-b-border bg-canvas/90 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <a
+      href={localePath(lang, '/')}
+      class="font-mono text-sm font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+    >
+      {siteConfig.author}<span class="text-accent">.</span>
+    </a>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      <nav aria-label={t(lang, 'a11y.primaryNav')} class="hidden items-center gap-5 md:flex">
+        {
+          navItems.map((item) => {
+            const active = isNavActive(item.href, item.isHome);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'text-sm transition-colors',
+                  active
+                    ? 'font-medium text-accent underline decoration-accent decoration-2 underline-offset-8'
+                    : 'text-muted hover:text-ink',
+                ]}
+              >
+                {t(lang, `nav.${item.key}`)}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <div class="hidden h-4 w-px bg-border md:block" aria-hidden="true"></div>
+
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher lang={lang} alternates={alternates} />
+        <ThemeToggle lang={lang} />
+
+        <details class="relative md:hidden">
+          <summary
+            aria-label={t(lang, 'a11y.openMenu')}
+            class="inline-flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-md border border-border bg-canvas text-muted transition-colors hover:border-muted hover:text-ink [&::-webkit-details-marker]:hidden"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <nav
+            aria-label={t(lang, 'a11y.mobileNav')}
+            class="absolute right-0 mt-2 w-48 rounded-lg border border-border bg-canvas p-1.5 shadow-sm"
+          >
+            {
+              navItems.map((item) => {
+                const active = isNavActive(item.href, item.isHome);
+                return (
+                  <a
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'block rounded-md px-3 py-2 text-sm transition-colors',
+                      active
+                        ? 'bg-surface font-medium text-ink'
+                        : 'text-muted hover:bg-surface/60 hover:text-ink',
+                    ]}
+                  >
+                    {t(lang, `nav.${item.key}`)}
+                  </a>
+                );
+              })
+            }
+          </nav>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

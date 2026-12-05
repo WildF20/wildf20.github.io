@@ -1,0 +1,107 @@
+---
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { siteConfig } from '../data/site';
+import { locales, ogLocales, type Locale } from '../i18n/config';
+import { localePath, t, withBase } from '../i18n/utils';
+import '../styles/global.css';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  alternates: Record<Locale, string>;
+  canonicalOverride?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  lang,
+  title,
+  description,
+  alternates,
+  canonicalOverride,
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
+const canonicalUrl = canonicalOverride ?? new URL(alternates[lang], siteBase).toString();
+const xDefaultUrl = new URL(alternates.en, siteBase).toString();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={siteConfig.author} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      locales.map((loc) => (
+        <link
+          rel="alternate"
+          hreflang={loc}
+          href={new URL(alternates[loc], siteBase).toString()}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={t(lang, 'rss.title', { name: siteConfig.author, lang: lang.toUpperCase() })}
+      href={new URL(localePath(lang, 'rss.xml'), siteBase).toString()}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    <meta property="og:site_name" content={siteConfig.author} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {
+      jsonLd && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-canvas"
+    >
+      {t(lang, 'a11y.skipToContent')}
+    </a>
+
+    <Header lang={lang} alternates={alternates} />
+
+    <main id="main-content" class="mx-auto w-full max-w-4xl flex-1 px-4 pt-12 sm:px-6 sm:pt-16">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

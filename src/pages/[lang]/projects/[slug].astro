@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import { locales, type Locale } from '../../../i18n/config';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import { getLocalizedProjects, type LocalizedEntry, type ProjectEntry } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths: Array<{
+    params: { lang: Locale; slug: string };
+    props: { item: LocalizedEntry<ProjectEntry> };
+  }> = [];
+
+  for (const lang of locales) {
+    const projects = await getLocalizedProjects(lang);
+    for (const item of projects) {
+      if (!item.entry.data.hasCaseStudy) continue;
+      paths.push({
+        params: { lang, slug: item.slug },
+        props: { item },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  item: LocalizedEntry<ProjectEntry>;
+}
+
+const lang = Astro.params.lang as Locale;
+const { item } = Astro.props;
+const { Content } = await render(item.entry);
+---
+
+<ProjectLayout lang={lang} item={item}>
+  <Content />
+</ProjectLayout>

@@ -1,0 +1,54 @@
+---
+import type { Locale } from '../../i18n/config';
+import { localeLabels } from '../../i18n/config';
+import { estimateReadingTime, formatDate, formatMonthDay, localePath, t } from '../../i18n/utils';
+import type { BlogEntry, LocalizedEntry } from '../../lib/content';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  item: LocalizedEntry<BlogEntry>;
+  lang: Locale;
+  dateFormat?: 'full' | 'month-day';
+  showTags?: boolean;
+}
+
+const { item, lang, dateFormat = 'full', showTags = false } = Astro.props;
+const { entry, slug, contentLang, isFallback } = item;
+const { title, date, tags } = entry.data;
+const readingMinutes = estimateReadingTime(entry.body);
+const href = localePath(lang, `blog/${slug}`);
+const formattedDate = dateFormat === 'month-day' ? formatMonthDay(date) : formatDate(date, lang, 'short');
+---
+
+<li class="group border-b border-border/70 py-3.5 last:border-b-0">
+  <a
+    href={href}
+    class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+  >
+    <div class="flex min-w-0 flex-wrap items-baseline gap-2.5">
+      <time
+        datetime={date.toISOString()}
+        class="shrink-0 font-mono text-xs text-muted tabular-nums"
+      >
+        {formattedDate}
+      </time>
+      <span class="font-medium text-ink transition-colors group-hover:text-accent">
+        {title}
+      </span>
+      {
+        isFallback && (
+          <Badge>{t(lang, 'blog.onlyInLang', { lang: localeLabels[contentLang] })}</Badge>
+        )
+      }
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2 font-mono text-xs text-muted tabular-nums">
+      {
+        showTags && tags.length > 0 && (
+          <span class="hidden md:inline">{tags.slice(0, 2).join(' · ')}</span>
+        )
+      }
+      <span>{t(lang, 'blog.readingTime', { minutes: readingMinutes })}</span>
+    </div>
+  </a>
+</li>

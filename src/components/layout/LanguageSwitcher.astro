@@ -1,0 +1,38 @@
+---
+import { localeLabels, localeNames, locales, type Locale } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+  alternates: Record<Locale, string>;
+}
+
+const { lang, alternates } = Astro.props;
+---
+
+<nav
+  aria-label={t(lang, 'a11y.languageSwitcher')}
+  class="inline-flex h-8 items-center rounded-md border border-border bg-surface/60 p-0.5 font-mono text-xs"
+>
+  {
+    locales.map((loc) => {
+      const isActive = loc === lang;
+      return (
+        <a
+          href={alternates[loc]}
+          hreflang={loc}
+          aria-current={isActive ? 'page' : undefined}
+          aria-label={t(lang, 'a11y.switchToLanguage', { language: localeNames[loc] })}
+          class:list={[
+            'rounded px-2 py-1 transition-colors',
+            isActive
+              ? 'bg-canvas font-medium text-ink shadow-2xs'
+              : 'text-muted hover:text-ink',
+          ]}
+        >
+          {localeLabels[loc]}
+        </a>
+      );
+    })
+  }
+</nav>
