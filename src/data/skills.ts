@@ -1,172 +1,102 @@
-import {
-  siAstro,
-  siCloudflare,
-  siCss,
-  siDocker,
-  siGit,
-  siGithubactions,
-  siGo,
-  siGraphql,
-  siHtml5,
-  siJavascript,
-  siLinux,
-  siNodedotjs,
-  siPostgresql,
-  siPython,
-  siReact,
-  siRedis,
-  siTailwindcss,
-  siTypescript,
-} from 'simple-icons';
+import devicon from '@iconify-json/devicon/icons.json';
 
-export type SkillCategoryKey = 'languages' | 'frontend' | 'backend' | 'devops';
-
-export interface SkillItem {
+export interface TechStackItem {
+  id: string;
   name: string;
-  svgPath: string;
-  colorLight: string;
-  colorDark: string;
-  badgeBg?: string;
+  width: number;
+  height: number;
+  svgBody: string;
+  featured: boolean;
+  adaptiveMono?: boolean;
 }
 
-export interface SkillGroup {
-  categoryKey: SkillCategoryKey;
-  items: SkillItem[];
+interface RawIconData {
+  body: string;
+  width?: number;
+  height?: number;
 }
+
+const iconMap = devicon.icons as Record<string, RawIconData>;
+const defaultWidth = devicon.width ?? 128;
+const defaultHeight = devicon.height ?? 128;
+
+function buildIconSvg(
+  instancePrefix: string,
+  slug: string,
+  options?: { adaptDarkFill?: string; adaptUrlFill?: string },
+): { width: number; height: number; svgBody: string } {
+  const icon = iconMap[slug];
+  if (!icon) {
+    throw new Error(`Missing devicon entry: ${slug}`);
+  }
+
+  // Namespace internal gradient/clip IDs per track instance to prevent DOM ID collisions
+  let body = icon.body.replace(/\bid="([^"]+)"/g, `id="${instancePrefix}-${slug}-$1"`);
+  body = body.replace(/url\(#([^)]+)\)/g, `url(#${instancePrefix}-${slug}-$1)`);
+  body = body.replace(/href="#([^"]+)"/g, `href="#${instancePrefix}-${slug}-$1"`);
+
+  if (options?.adaptDarkFill) {
+    body = body.replaceAll(`fill="${options.adaptDarkFill}"`, 'fill="currentColor"');
+  }
+  if (options?.adaptUrlFill) {
+    body = body.replaceAll(
+      `fill="url(#${instancePrefix}-${slug}-${options.adaptUrlFill})"`,
+      'fill="currentColor"',
+    );
+  }
+
+  return {
+    width: icon.width ?? defaultWidth,
+    height: icon.height ?? defaultHeight,
+    svgBody: body,
+  };
+}
+
+const specs: Array<{
+  slug: string;
+  name: string;
+  featured: boolean;
+  adaptDarkFill?: string;
+  adaptUrlFill?: string;
+}> = [
+  { slug: 'github', name: 'GitHub', featured: true, adaptDarkFill: '#181616' },
+  { slug: 'figma', name: 'Figma', featured: true },
+  { slug: 'typescript', name: 'TypeScript', featured: true },
+  { slug: 'javascript', name: 'JavaScript', featured: true },
+  { slug: 'css3', name: 'CSS3', featured: true },
+  { slug: 'react', name: 'React', featured: true },
+  { slug: 'nextjs', name: 'Next.js', featured: true },
+  { slug: 'astro', name: 'Astro', featured: true, adaptUrlFill: 'SVGT3rCiA8E' },
+  { slug: 'tailwindcss', name: 'Tailwind CSS', featured: false },
+  { slug: 'html5', name: 'HTML5', featured: false },
+  { slug: 'nodejs', name: 'Node.js', featured: false },
+  { slug: 'go', name: 'Go', featured: false },
+  { slug: 'python', name: 'Python', featured: false },
+  { slug: 'postgresql', name: 'PostgreSQL', featured: false },
+  { slug: 'redis', name: 'Redis', featured: false },
+  { slug: 'docker', name: 'Docker', featured: false },
+];
 
 /**
- * Domain-grouped technical capabilities with build-time SVG logos.
- * Update with your actual stack before launch.
+ * Multi-color developer technology logos compiled at build time from Devicon.
+ * Pass distinct `instancePrefix` values when rendering duplicate marquee tracks.
  */
-export const skillGroups: SkillGroup[] = [
-  {
-    categoryKey: 'languages',
-    items: [
-      {
-        name: 'JavaScript',
-        svgPath: siJavascript.path,
-        colorLight: '#eab308',
-        colorDark: '#f7df1e',
-        badgeBg: '#18181b',
-      },
-      {
-        name: 'TypeScript',
-        svgPath: siTypescript.path,
-        colorLight: '#3178c6',
-        colorDark: '#60a5fa',
-        badgeBg: '#ffffff',
-      },
-      {
-        name: 'Go',
-        svgPath: siGo.path,
-        colorLight: '#008bb3',
-        colorDark: '#00add8',
-      },
-      {
-        name: 'Python',
-        svgPath: siPython.path,
-        colorLight: '#3776ab',
-        colorDark: '#60a5fa',
-      },
-      {
-        name: 'HTML5',
-        svgPath: siHtml5.path,
-        colorLight: '#e34f26',
-        colorDark: '#f97316',
-      },
-    ],
-  },
-  {
-    categoryKey: 'frontend',
-    items: [
-      {
-        name: 'Astro',
-        svgPath: siAstro.path,
-        colorLight: '#bc52ee',
-        colorDark: '#d88cff',
-      },
-      {
-        name: 'React',
-        svgPath: siReact.path,
-        colorLight: '#0284c7',
-        colorDark: '#61dafb',
-      },
-      {
-        name: 'Tailwind CSS',
-        svgPath: siTailwindcss.path,
-        colorLight: '#0891b2',
-        colorDark: '#38bdf8',
-      },
-      {
-        name: 'CSS',
-        svgPath: siCss.path,
-        colorLight: '#663399',
-        colorDark: '#a78bfa',
-      },
-    ],
-  },
-  {
-    categoryKey: 'backend',
-    items: [
-      {
-        name: 'Node.js',
-        svgPath: siNodedotjs.path,
-        colorLight: '#3f7d32',
-        colorDark: '#6cc24a',
-      },
-      {
-        name: 'PostgreSQL',
-        svgPath: siPostgresql.path,
-        colorLight: '#336791',
-        colorDark: '#60a5fa',
-      },
-      {
-        name: 'Redis',
-        svgPath: siRedis.path,
-        colorLight: '#dc2626',
-        colorDark: '#f87171',
-      },
-      {
-        name: 'GraphQL',
-        svgPath: siGraphql.path,
-        colorLight: '#c026d3',
-        colorDark: '#f472b6',
-      },
-    ],
-  },
-  {
-    categoryKey: 'devops',
-    items: [
-      {
-        name: 'Docker',
-        svgPath: siDocker.path,
-        colorLight: '#2563eb',
-        colorDark: '#60a5fa',
-      },
-      {
-        name: 'GitHub Actions',
-        svgPath: siGithubactions.path,
-        colorLight: '#2088ff',
-        colorDark: '#60a5fa',
-      },
-      {
-        name: 'Cloudflare',
-        svgPath: siCloudflare.path,
-        colorLight: '#ea580c',
-        colorDark: '#fb923c',
-      },
-      {
-        name: 'Git',
-        svgPath: siGit.path,
-        colorLight: '#dc2626',
-        colorDark: '#f87171',
-      },
-      {
-        name: 'Linux',
-        svgPath: siLinux.path,
-        colorLight: '#b45309',
-        colorDark: '#fcc624',
-      },
-    ],
-  },
-];
+export function getTechStackItems(instancePrefix = 'primary'): TechStackItem[] {
+  return specs.map((spec) => {
+    const { width, height, svgBody } = buildIconSvg(instancePrefix, spec.slug, {
+      adaptDarkFill: spec.adaptDarkFill,
+      adaptUrlFill: spec.adaptUrlFill,
+    });
+    return {
+      id: spec.slug,
+      name: spec.name,
+      width,
+      height,
+      svgBody,
+      featured: spec.featured,
+      adaptiveMono: Boolean(spec.adaptDarkFill || spec.adaptUrlFill),
+    };
+  });
+}
+
+export const techStackItems: TechStackItem[] = getTechStackItems('primary');
