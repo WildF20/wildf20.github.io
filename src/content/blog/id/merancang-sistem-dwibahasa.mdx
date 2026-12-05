@@ -1,0 +1,23 @@
+---
+title: "Merancang Situs Statis Dwibahasa Tanpa Duplikasi Halaman"
+description: "Menata kamus UI terpusat, koleksi konten terlokalisasi, dan tautan translationKey untuk rute Bahasa Inggris dan Indonesia yang bersih."
+date: 2026-10-04
+lang: id
+translationKey: "designing-bilingual-systems"
+tags: ["i18n", "typescript", "arsitektur"]
+draft: false
+---
+
+> **Artikel Placeholder:** Ganti contoh artikel ini dengan tulisan teknis Anda sendiri sebelum dipublikasikan.
+
+Mendukung dua bahasa—seperti Bahasa Inggris (`en`) dan Bahasa Indonesia (`id`)—sering kali berujung pada direktori HTML yang disalin manual dan perlahan tidak sinkron. Arsitektur i18n yang terstruktur menghilangkan duplikasi tersebut sejak awal.
+
+## Tiga Pemisahan Tanggung Jawab
+
+1. **Templat Rute Dinamis:** Satu pohon rute `[lang]` menghasilkan `/en/...` dan `/id/...` dari komponen yang sama.
+2. **Kamus UI Terpusat:** Label navigasi, tombol, dan teks aksesibilitas disimpan dalam berkas JSON sejajar (`en.json` dan `id.json`) dengan kesamaan kunci penuh.
+3. **Kunci Terjemahan pada Konten:** Setiap berkas Markdown memiliki `translationKey` yang stabil sehingga pengalih bahasa memetakan `/en/blog/slug-a/` langsung ke `/id/blog/slug-b/`.
+
+## Strategi Fallback yang Aman
+
+Apabila sebuah tulisan baru tersedia dalam Bahasa Inggris sebelum versi Bahasa Indonesia selesai, rute tetap menampilkan versi asli di dalam kerangka antarmuka Bahasa Indonesia beserta pemberitahuan yang jelas alih-alih halaman `404`.

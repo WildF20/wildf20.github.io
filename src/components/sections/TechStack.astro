@@ -1,0 +1,86 @@
+---
+import { getTechStackItems } from '../../data/skills';
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  lang: Locale;
+  mode?: 'showcase' | 'full';
+}
+
+const { mode = 'showcase' } = Astro.props;
+const primaryItems = getTechStackItems('primary');
+const cloneItems = mode === 'showcase' ? getTechStackItems('clone') : [];
+---
+
+{
+  mode === 'showcase' ? (
+    <div class="tech-marquee-viewport w-full py-3 pb-10">
+      <div class="tech-marquee-track">
+        <ul class="tech-marquee-group">
+          {primaryItems.map((item) => (
+            <li
+              tabindex="0"
+              aria-label={item.name}
+              class="group relative flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-border bg-surface shadow-2xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-subtle/60 sm:h-14 sm:w-14"
+            >
+              <svg
+                viewBox={`0 0 ${item.width} ${item.height}`}
+                class:list={[
+                  'h-6 w-6 sm:h-7 sm:w-7',
+                  item.adaptiveMono ? 'text-ink' : '',
+                ]}
+                aria-hidden="true"
+                set:html={item.svgBody}
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -bottom-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink opacity-0 shadow-xs transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                {item.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <ul class="tech-marquee-group tech-marquee-clone" aria-hidden="true">
+          {cloneItems.map((item) => (
+            <li class="group relative flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-border bg-surface shadow-2xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-subtle/60 sm:h-14 sm:w-14">
+              <svg
+                viewBox={`0 0 ${item.width} ${item.height}`}
+                class:list={[
+                  'h-6 w-6 sm:h-7 sm:w-7',
+                  item.adaptiveMono ? 'text-ink' : '',
+                ]}
+                aria-hidden="true"
+                set:html={item.svgBody}
+              />
+              <span class="pointer-events-none absolute -bottom-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink opacity-0 shadow-xs transition-opacity duration-150 group-hover:opacity-100">
+                {item.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  ) : (
+    <ul class="grid grid-cols-4 gap-4 sm:grid-cols-8 sm:gap-5">
+      {primaryItems.map((item) => (
+        <li class="group flex flex-col items-center text-center">
+          <div class="flex h-13 w-13 items-center justify-center rounded-xl border border-border bg-surface shadow-2xs transition-all duration-200 ease-out group-hover:-translate-y-0.5 group-hover:border-accent/50 group-hover:bg-surface-subtle/60 sm:h-14 sm:w-14">
+            <svg
+              viewBox={`0 0 ${item.width} ${item.height}`}
+              class:list={[
+                'h-6 w-6 sm:h-7 sm:w-7',
+                item.adaptiveMono ? 'text-ink' : '',
+              ]}
+              aria-hidden="true"
+              set:html={item.svgBody}
+            />
+          </div>
+          <span class="mt-2 text-xs font-medium leading-tight text-muted transition-colors group-hover:text-ink">
+            {item.name}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}

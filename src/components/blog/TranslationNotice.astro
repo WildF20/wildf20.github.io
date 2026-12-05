@@ -1,0 +1,26 @@
+---
+import type { Locale } from '../../i18n/config';
+import { t } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+  originalUrl: string;
+}
+
+const { lang, originalUrl } = Astro.props;
+---
+
+<aside
+  role="note"
+  class="mb-8 rounded-lg border border-border bg-surface/70 p-4 text-sm"
+>
+  <p class="font-medium text-ink">{t(lang, 'blog.translationNotice.title')}</p>
+  <p class="mt-1 text-muted">{t(lang, 'blog.translationNotice.body')}</p>
+  <a
+    href={originalUrl}
+    class="mt-2 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent hover:underline"
+  >
+    <span>{t(lang, 'blog.translationNotice.viewOriginal')}</span>
+    <span aria-hidden="true">&rarr;</span>
+  </a>
+</aside>

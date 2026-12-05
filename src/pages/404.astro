@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import type { Locale } from '../i18n/config';
+import { localePath, t } from '../i18n/utils';
+
+const lang: Locale = 'en';
+const alternates: Record<Locale, string> = {
+  en: localePath('en', '/'),
+  id: localePath('id', '/'),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${t(lang, 'notFound.meta.title')} — ${siteConfig.author}`}
+  description={t(lang, 'notFound.meta.description')}
+  alternates={alternates}
+>
+  <section class="mx-auto max-w-xl py-16 text-center">
+    <p class="font-mono text-sm text-muted">{t(lang, 'notFound.code')}</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink">
+      {t(lang, 'notFound.titleEn')} / {t('id', 'notFound.titleId')}
+    </h1>
+    <p class="mt-4 text-sm leading-relaxed text-muted">
+      {t(lang, 'notFound.descriptionEn')}
+    </p>
+    <p class="mt-1 text-sm leading-relaxed text-muted" lang="id">
+      {t('id', 'notFound.descriptionId')}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href={localePath('en', '/')}
+        class="rounded-md bg-accent-solid px-4 py-2 text-sm font-medium text-white shadow-2xs transition-colors hover:bg-accent-solid-hover"
+      >
+        {t('en', 'notFound.homeEn')}
+      </a>
+      <a
+        href={localePath('id', '/')}
+        hreflang="id"
+        class="rounded-md border border-border bg-canvas px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-muted"
+      >
+        {t('id', 'notFound.homeId')}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+title: "Why Static-First Architecture Still Wins for Personal Publishing"
+description: "Notes on shipping zero-JavaScript HTML by default, predictable build pipelines, and long-term maintainability on GitHub Pages."
+date: 2026-11-18
+lang: en
+translationKey: "static-first-architecture"
+tags: ["architecture", "astro", "performance"]
+draft: false
+---
+
+> **Placeholder Article:** Replace this sample article with your own technical writing before publishing.
+
+Modern web tooling often tempts us into shipping a full client-side runtime for pages that are fundamentally documents. For personal portfolios, technical blogs, and architectural case studies, **static-first generation** remains the highest-leverage choice.
+
+## Predictability Over Runtime Complexity
+
+When every route compiles down to plain HTML, CSS, and selective islands of JavaScript, entire classes of operational failures vanish:
+
+- **Zero cold starts:** Pages are served directly from edge caches such as GitHub Pages CDN.
+- **Zero runtime CVEs:** No long-lived application servers or database connection pools to patch.
+- **Sub-second First Contentful Paint:** Readers receive complete semantic markup on the very first byte.
+
+## Typed Content Layers
+
+Instead of querying an external CMS at request time, build-time schema validation catches broken metadata during CI:
+
+```typescript
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+export const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    lang: z.enum(['en', 'id']),
+    translationKey: z.string(),
+  }),
+});
+```
+
+## Closing Thoughts
+
+Static sites do not prevent rich interactivity—they simply make interactivity **opt-in** rather than mandatory for every reader.

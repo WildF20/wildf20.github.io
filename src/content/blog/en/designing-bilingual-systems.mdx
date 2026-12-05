@@ -1,0 +1,23 @@
+---
+title: "Designing Bilingual Static Sites Without Duplicating Pages"
+description: "Structuring centralized UI dictionaries, localized content collections, and translationKey links for clean English and Indonesian routing."
+date: 2026-10-04
+lang: en
+translationKey: "designing-bilingual-systems"
+tags: ["i18n", "typescript", "architecture"]
+draft: false
+---
+
+> **Placeholder Article:** Replace this sample article with your own technical writing before publishing.
+
+Supporting two languages—such as English (`en`) and Indonesian (`id`)—often degrades into copy-pasted HTML directories that quietly drift out of sync. A structured i18n architecture eliminates duplication at the root.
+
+## Three Separate Concerns
+
+1. **Dynamic Locale Templates:** A single `[lang]` route tree renders both `/en/...` and `/id/...` from shared components.
+2. **Centralized UI Dictionaries:** Navigation labels, buttons, and accessibility descriptions live in parallel JSON files (`en.json` and `id.json`) checked for key parity.
+3. **Translation Keys in Content:** Each Markdown entry carries a stable `translationKey` so language switchers can map `/en/blog/slug-a/` directly to `/id/blog/slug-b/`.
+
+## Graceful Fallbacks
+
+If an article is published in English before its Indonesian translation is ready, the router should still render the fallback version inside the Indonesian layout shell with a clear notice rather than returning a `404`.

@@ -1,0 +1,45 @@
+---
+title: "Mengapa Arsitektur Statis Tetap Unggul untuk Publikasi Pribadi"
+description: "Catatan seputar pengiriman HTML tanpa JavaScript berlebih, pipeline build yang terprediksi, dan kemudahan perawatan di GitHub Pages."
+date: 2026-11-18
+lang: id
+translationKey: "static-first-architecture"
+tags: ["arsitektur", "astro", "performa"]
+draft: false
+---
+
+> **Artikel Placeholder:** Ganti contoh artikel ini dengan tulisan teknis Anda sendiri sebelum dipublikasikan.
+
+Perkakas web modern kerap menggoda kita untuk mengirimkan runtime JavaScript penuh hanya untuk halaman yang pada dasarnya berbentuk dokumen. Untuk portofolio pribadi, blog teknis, dan studi kasus arsitektur, **generasi statis sejak awal** tetap menjadi pilihan paling efisien.
+
+## Keterprediksian di Atas Kompleksitas Runtime
+
+Ketika setiap rute dikompilasi menjadi HTML, CSS, dan potongan kecil JavaScript selektif, berbagai kelas gangguan operasional hilang seketika:
+
+- **Tanpa cold start:** Halaman disajikan langsung dari cache edge CDN GitHub Pages.
+- **Minim celah keamanan runtime:** Tidak ada server aplikasi atau pool koneksi basis data yang perlu ditambal terus-menerus.
+- **First Contentful Paint sub-detik:** Pembaca menerima markup semantik utuh pada respons pertama.
+
+## Lapisan Konten Bertipe Kuat
+
+Alih-alih mengambil data dari CMS eksternal saat runtime, validasi skema saat waktu build langsung menangkap metadata yang keliru di tahap CI:
+
+```typescript
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+export const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    lang: z.enum(['en', 'id']),
+    translationKey: z.string(),
+  }),
+});
+```
+
+## Penutup
+
+Situs statis tidak menghalangi interaktivitas yang kaya—pendekatan ini hanya membuat interaktivitas bersifat **opsional dan terukur**, bukan beban wajib bagi setiap pengunjung.

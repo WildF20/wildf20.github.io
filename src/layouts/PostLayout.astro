@@ -1,0 +1,195 @@
+---
+import type { MarkdownHeading } from 'astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import TranslationNotice from '../components/blog/TranslationNotice.astro';
+import Badge from '../components/ui/Badge.astro';
+import { siteConfig } from '../data/site';
+import type { Locale } from '../i18n/config';
+import { estimateReadingTime, formatDate, localePath, t } from '../i18n/utils';
+import type { BlogEntry, LocalizedEntry } from '../lib/content';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  lang: Locale;
+  item: LocalizedEntry<BlogEntry>;
+  headings: MarkdownHeading[];
+  prevPost?: LocalizedEntry<BlogEntry>;
+  nextPost?: LocalizedEntry<BlogEntry>;
+}
+
+const { lang, item, headings, prevPost, nextPost } = Astro.props;
+const { entry, contentLang, isFallback, alternates } = item;
+const { title, description, date, updatedDate, tags } = entry.data;
+const readingMinutes = estimateReadingTime(entry.body);
+
+const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
+const canonicalOverride = isFallback
+  ? new URL(alternates[contentLang], siteBase).toString()
+  : undefined;
+
+const copyLabel = t(lang, 'blog.copyCode');
+const copiedLabel = t(lang, 'blog.copiedCode');
+
+const blogPostingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  ...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+  inLanguage: contentLang,
+  author: {
+    '@type': 'Person',
+    name: siteConfig.author,
+    url: siteConfig.siteUrl,
+  },
+  mainEntityOfPage: canonicalOverride ?? new URL(alternates[lang], siteBase).toString(),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} — ${siteConfig.author}`}
+  description={description}
+  alternates={alternates}
+  canonicalOverride={canonicalOverride}
+  ogType="article"
+  jsonLd={blogPostingJsonLd}
+>
+  <div class="mx-auto max-w-3xl">
+    <div class="mb-8">
+      <a
+        href={localePath(lang, 'blog')}
+        class="group inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-ink"
+      >
+        <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">&larr;</span>
+        <span>{t(lang, 'blog.backToBlog')}</span>
+      </a>
+    </div>
+
+    <header class="mb-8 border-b border-border pb-8">
+      <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted tabular-nums">
+        <span>
+          {t(lang, 'blog.publishedOn')}{' '}
+          <time datetime={date.toISOString()}>{formatDate(date, lang, 'long')}</time>
+        </span>
+        {
+          updatedDate && (
+            <>
+              <span aria-hidden="true">&middot;</span>
+              <span>
+                {t(lang, 'blog.updatedOn')}{' '}
+                <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang, 'long')}</time>
+              </span>
+            </>
+          )
+        }
+        <span aria-hidden="true">&middot;</span>
+        <span>{t(lang, 'blog.readingTime', { minutes: readingMinutes })}</span>
+      </div>
+
+      <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {title}
+      </h1>
+
+      <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+        {description}
+      </p>
+
+      {
+        tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {tags.map((tag) => <Badge>{tag}</Badge>)}
+          </div>
+        )
+      }
+    </header>
+
+    {isFallback && <TranslationNotice lang={lang} originalUrl={alternates[contentLang]} />}
+
+    <TableOfContents headings={headings} lang={lang} />
+
+    <article
+      lang={contentLang}
+      data-copy-code-container
+      data-copy-label={copyLabel}
+      data-copied-label={copiedLabel}
+      class="prose prose-zinc dark:prose-invert max-w-none"
+    >
+      <slot />
+    </article>
+
+    {
+      (prevPost || nextPost) && (
+        <nav
+          aria-label={t(lang, 'blog.title')}
+          class="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+        >
+          <div>
+            {prevPost && (
+              <a
+                href={localePath(lang, `blog/${prevPost.slug}`)}
+                class="group block rounded-lg border border-border p-4 transition-colors hover:border-muted"
+              >
+                <span class="font-mono text-xs text-muted">&larr; {t(lang, 'blog.previousPost')}</span>
+                <p class="mt-1 text-sm font-medium text-ink group-hover:text-accent">
+                  {prevPost.entry.data.title}
+                </p>
+              </a>
+            )}
+          </div>
+          <div>
+            {nextPost && (
+              <a
+                href={localePath(lang, `blog/${nextPost.slug}`)}
+                class="group block rounded-lg border border-border p-4 text-right transition-colors hover:border-muted"
+              >
+                <span class="font-mono text-xs text-muted">{t(lang, 'blog.nextPost')} &rarr;</span>
+                <p class="mt-1 text-sm font-medium text-ink group-hover:text-accent">
+                  {nextPost.entry.data.title}
+                </p>
+              </a>
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </div>
+
+  <script>
+    function enhanceCodeBlocks() {
+      const container = document.querySelector<HTMLElement>('[data-copy-code-container]');
+      if (!container) return;
+      const copyLabel = container.dataset.copyLabel || 'Copy';
+      const copiedLabel = container.dataset.copiedLabel || 'Copied!';
+      const blocks = container.querySelectorAll<HTMLPreElement>('pre.astro-code');
+
+      blocks.forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper my-6';
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = copyLabel;
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = copiedLabel;
+            window.setTimeout(() => {
+              btn.textContent = copyLabel;
+            }, 2000);
+          } catch {
+            // Clipboard unavailable
+          }
+        });
+        wrapper.appendChild(btn);
+      });
+    }
+    enhanceCodeBlocks();
+  </script>
+</BaseLayout>

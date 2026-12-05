@@ -1,0 +1,10 @@
+---
+import HomeView from '../components/views/HomeView.astro';
+import { siteConfig } from '../data/site';
+import { localePath } from '../i18n/utils';
+
+const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
+const canonicalOverride = new URL(localePath('en', '/'), siteBase).toString();
+---
+
+<HomeView lang="en" canonicalOverride={canonicalOverride} />

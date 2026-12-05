@@ -1,0 +1,119 @@
+---
+import ProjectCard from '../../../components/projects/ProjectCard.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import { siteConfig } from '../../../data/site';
+import { locales, type Locale } from '../../../i18n/config';
+import { localePath, t } from '../../../i18n/utils';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getLocalizedProjects } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const lang = Astro.params.lang as Locale;
+const allProjects = await getLocalizedProjects(lang);
+const featuredProjects = allProjects.filter((p) => p.entry.data.featured);
+const archiveProjects = allProjects.filter((p) => !p.entry.data.featured);
+
+const alternates: Record<Locale, string> = {
+  en: localePath('en', 'projects'),
+  id: localePath('id', 'projects'),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={t(lang, 'projects.meta.title', { name: siteConfig.author })}
+  description={t(lang, 'projects.meta.description')}
+  alternates={alternates}
+>
+  <div class="space-y-16">
+    <header class="max-w-3xl border-b border-border pb-8">
+      <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t(lang, 'projects.title')}
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+        {t(lang, 'projects.subtitle')}
+      </p>
+    </header>
+
+    <section>
+      <SectionHeading>{t(lang, 'projects.featuredHeading')}</SectionHeading>
+      {
+        featuredProjects.length > 0 ? (
+          <div class="grid gap-5 md:grid-cols-2">
+            {featuredProjects.map((item) => <ProjectCard item={item} lang={lang} />)}
+          </div>
+        ) : (
+          <p class="text-sm text-muted">{t(lang, 'projects.empty')}</p>
+        )
+      }
+    </section>
+
+    {
+      archiveProjects.length > 0 && (
+        <section>
+          <SectionHeading>{t(lang, 'projects.archiveHeading')}</SectionHeading>
+          <ul class="divide-y divide-border rounded-xl border border-border bg-surface shadow-2xs">
+            {archiveProjects.map((item) => {
+              const { title, description, year, stack, repoUrl, liveUrl, hasCaseStudy } =
+                item.entry.data;
+              return (
+                <li class="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex flex-wrap items-baseline gap-2.5">
+                      <span class="font-mono text-xs text-muted tabular-nums">{year}</span>
+                      <h3 class="font-medium text-ink">
+                        {hasCaseStudy ? (
+                          <a
+                            href={localePath(lang, `projects/${item.slug}`)}
+                            class="transition-colors hover:text-accent"
+                          >
+                            {title}
+                          </a>
+                        ) : (
+                          title
+                        )}
+                      </h3>
+                    </div>
+                    <p class="text-sm text-muted">{description}</p>
+                  </div>
+
+                  <div class="flex shrink-0 flex-wrap items-center gap-3">
+                    <div class="hidden flex-wrap gap-1.5 md:flex">
+                      {stack.slice(0, 3).map((tech) => <Badge>{tech}</Badge>)}
+                    </div>
+                    {repoUrl && (
+                      <a
+                        href={repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-xs text-muted transition-colors hover:text-ink"
+                      >
+                        {t(lang, 'projects.repoLink')} &#8599;
+                      </a>
+                    )}
+                    {liveUrl && (
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-xs text-muted transition-colors hover:text-ink"
+                      >
+                        {t(lang, 'projects.liveLink')} &#8599;
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

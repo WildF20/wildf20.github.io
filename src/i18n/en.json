@@ -1,0 +1,186 @@
+{
+  "site": {
+    "role": "Software Engineer",
+    "tagline": "Building reliable web systems, developer tooling, and minimalist interfaces."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation",
+    "openMenu": "Open navigation menu",
+    "languageSwitcher": "Language switcher",
+    "switchToLanguage": "Switch language to {language}",
+    "toggleTheme": "Toggle color theme",
+    "breadcrumb": "Breadcrumb"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Static site built with Astro.",
+    "rss": "RSS Feed"
+  },
+  "home": {
+    "meta": {
+      "title": "{name} — Software Engineer",
+      "description": "Personal portfolio, engineering case studies, and technical writing by {name}."
+    },
+    "hero": {
+      "availability": "Available for select engineering roles & consulting",
+      "greeting": "Hi, I'm {name}.",
+      "headline": "Software engineer focused on resilient web architecture, clean interfaces, and pragmatic tooling.",
+      "subtext": "Placeholder profile — update your personal bio, focus areas, and current engineering work here before launch.",
+      "ctaPrimary": "View Projects",
+      "ctaSecondary": "Read Blog",
+      "ctaAbout": "About Me"
+    },
+    "techStack": {
+      "title": "Skills & Tech Stack",
+      "viewAbout": "More about me"
+    },
+    "featuredProjects": {
+      "title": "Selected Projects",
+      "viewAll": "View all projects"
+    },
+    "recentPosts": {
+      "title": "Recent Writing",
+      "viewAll": "Read all articles"
+    },
+    "bottomCta": {
+      "title": "Let's work together",
+      "description": "Interested in collaborating on a product, architecture review, or engineering role? Reach out directly anytime.",
+      "button": "Get in Touch"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About — {name}",
+      "description": "Engineering background, work experience, technical stack, and downloadable resume."
+    },
+    "title": "About",
+    "subtitle": "Background, engineering principles, and the tools I work with daily.",
+    "bio": {
+      "heading": "Profile",
+      "paragraphs": [
+        "I am a software engineer focused on building fast, maintainable web applications, static-first publishing systems, and reliable backend APIs. Replace this placeholder biography with your personal story, engineering philosophy, and domain highlights.",
+        "Across product teams and open-source work, I prioritize clear data modeling, accessible UI engineering, automated verification, and simple architectures that stay easy to maintain years after shipping."
+      ]
+    },
+    "experience": {
+      "heading": "Experience & Education"
+    },
+    "skills": {
+      "heading": "Capabilities & Stack",
+      "categories": {
+        "languages": "Languages",
+        "frontend": "Frontend & UI",
+        "backend": "Backend & Data",
+        "devops": "Infrastructure & Tooling"
+      }
+    },
+    "resume": {
+      "heading": "Curriculum Vitae",
+      "description": "Download a concise PDF summary of experience, education, and selected technical work.",
+      "download": "Download Resume (PDF)"
+    }
+  },
+  "projects": {
+    "meta": {
+      "title": "Projects — {name}",
+      "description": "Selected engineering case studies, open-source libraries, and technical experiments."
+    },
+    "title": "Projects",
+    "subtitle": "Selected production systems, architectural case studies, and open-source utilities.",
+    "featuredHeading": "Featured Case Studies",
+    "archiveHeading": "Open Source & Experiments",
+    "readCaseStudy": "Read case study",
+    "repoLink": "Source",
+    "liveLink": "Live",
+    "backToProjects": "Back to all projects",
+    "metaLabels": {
+      "year": "Year",
+      "role": "Role",
+      "stack": "Tech Stack",
+      "links": "Links"
+    },
+    "empty": "No projects published yet."
+  },
+  "blog": {
+    "meta": {
+      "title": "Blog — {name}",
+      "description": "Technical notes on frontend architecture, static systems, internationalization, and web performance."
+    },
+    "title": "Blog",
+    "subtitle": "Technical essays, architecture notes, and practical engineering write-ups.",
+    "rssLink": "Subscribe via RSS",
+    "readingTime": "{minutes} min read",
+    "publishedOn": "Published",
+    "updatedOn": "Updated",
+    "toc": "Table of contents",
+    "backToBlog": "Back to all articles",
+    "previousPost": "Previous article",
+    "nextPost": "Next article",
+    "copyCode": "Copy",
+    "copiedCode": "Copied!",
+    "onlyInLang": "{lang} only",
+    "translationNotice": {
+      "title": "Translation unavailable",
+      "body": "This entry is not yet available in Indonesian. Displaying the original English version below.",
+      "viewOriginal": "View original English URL"
+    },
+    "empty": "No articles published yet."
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact — {name}",
+      "description": "Direct contact channels, email address, and developer profiles."
+    },
+    "title": "Contact",
+    "subtitle": "Direct channels only—no forms, no trackers. Reach out via email or connect on any platform below.",
+    "emailSection": {
+      "heading": "Direct Email",
+      "description": "Best for engineering roles, consulting inquiries, or technical discussions.",
+      "copyButton": "Copy email",
+      "copiedButton": "Copied!",
+      "copiedAnnouncement": "Email address copied to clipboard.",
+      "openMailClient": "Open in mail client"
+    },
+    "profilesSection": {
+      "heading": "Profiles & Feeds",
+      "github": "GitHub",
+      "githubDesc": "Open-source repositories, experiments, and code contributions.",
+      "linkedin": "LinkedIn",
+      "linkedinDesc": "Work history, recommendations, and professional updates.",
+      "x": "X / Twitter",
+      "xDesc": "Short engineering notes and web architecture threads.",
+      "rss": "RSS Feeds",
+      "rssDesc": "Subscribe to new technical articles in English or Indonesian."
+    }
+  },
+  "rss": {
+    "title": "{name} — Technical Blog ({lang})",
+    "description": "Latest articles on software engineering, static web architecture, and systems design."
+  },
+  "notFound": {
+    "meta": {
+      "title": "404 — Page Not Found",
+      "description": "The requested page could not be found."
+    },
+    "code": "404",
+    "titleEn": "Page not found",
+    "titleId": "Halaman tidak ditemukan",
+    "descriptionEn": "The URL you visited does not exist or may have moved.",
+    "descriptionId": "URL yang Anda kunjungi tidak tersedia atau telah dipindahkan.",
+    "homeEn": "Go to English Home",
+    "homeId": "Ke Beranda Indonesia"
+  }
+}
