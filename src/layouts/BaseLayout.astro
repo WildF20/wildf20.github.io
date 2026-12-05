@@ -13,6 +13,7 @@ interface Props {
   alternates: Record<Locale, string>;
   canonicalOverride?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -23,12 +24,14 @@ const {
   alternates,
   canonicalOverride,
   ogType = 'website',
+  ogImage,
   jsonLd,
 } = Astro.props;
 
 const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
 const canonicalUrl = canonicalOverride ?? new URL(alternates[lang], siteBase).toString();
 const xDefaultUrl = new URL(alternates.en, siteBase).toString();
+const resolvedOgImage = ogImage ? new URL(ogImage, siteBase).toString() : undefined;
 ---
 
 <!doctype html>
@@ -65,10 +68,12 @@ const xDefaultUrl = new URL(alternates.en, siteBase).toString();
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocales[lang]} />
     <meta property="og:site_name" content={siteConfig.author} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
 
     {
       jsonLd && (

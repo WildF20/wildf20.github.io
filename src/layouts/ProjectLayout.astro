@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import TranslationNotice from '../components/blog/TranslationNotice.astro';
 import Badge from '../components/ui/Badge.astro';
 import { siteConfig } from '../data/site';
@@ -14,7 +15,8 @@ interface Props {
 
 const { lang, item } = Astro.props;
 const { entry, contentLang, isFallback, alternates } = item;
-const { title, description, year, role, stack, repoUrl, liveUrl } = entry.data;
+const { title, description, year, role, stack, repoUrl, liveUrl, coverImage, coverAlt, coverCaption } =
+  entry.data;
 
 const siteBase = Astro.site ?? new URL(siteConfig.siteUrl);
 const canonicalOverride = isFallback
@@ -28,6 +30,7 @@ const canonicalOverride = isFallback
   description={description}
   alternates={alternates}
   canonicalOverride={canonicalOverride}
+  ogImage={coverImage?.src}
 >
   <div class="mx-auto max-w-3xl">
     <div class="mb-8">
@@ -57,35 +60,39 @@ const canonicalOverride = isFallback
           <dt class="font-mono text-xs text-muted">{t(lang, 'projects.metaLabels.role')}</dt>
           <dd class="mt-1 text-ink">{role}</dd>
         </div>
-        <div class="col-span-2">
-          <dt class="font-mono text-xs text-muted">{t(lang, 'projects.metaLabels.links')}</dt>
-          <dd class="mt-1 flex flex-wrap gap-3 font-mono text-xs">
-            {
-              repoUrl && (
-                <a
-                  href={repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-accent hover:underline"
-                >
-                  {t(lang, 'projects.repoLink')} &#8599;
-                </a>
-              )
-            }
-            {
-              liveUrl && (
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-accent hover:underline"
-                >
-                  {t(lang, 'projects.liveLink')} &#8599;
-                </a>
-              )
-            }
-          </dd>
-        </div>
+        {
+          (repoUrl || liveUrl) && (
+            <div class="col-span-2">
+              <dt class="font-mono text-xs text-muted">{t(lang, 'projects.metaLabels.links')}</dt>
+              <dd class="mt-1 flex flex-wrap gap-3 font-mono text-xs">
+                {
+                  repoUrl && (
+                    <a
+                      href={repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-accent hover:underline"
+                    >
+                      {t(lang, 'projects.repoLink')} &#8599;
+                    </a>
+                  )
+                }
+                {
+                  liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-accent hover:underline"
+                    >
+                      {t(lang, 'projects.liveLink')} &#8599;
+                    </a>
+                  )
+                }
+              </dd>
+            </div>
+          )
+        }
       </dl>
 
       {
@@ -96,6 +103,27 @@ const canonicalOverride = isFallback
         )
       }
     </header>
+
+    {
+      coverImage && (
+        <figure class="mb-10">
+          <Image
+            src={coverImage}
+            alt={coverAlt ?? title}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 768px) 100vw, 768px"
+            class="aspect-[16/10] w-full rounded-xl border border-border bg-surface-subtle object-cover shadow-2xs"
+            loading="eager"
+            decoding="async"
+          />
+          {coverCaption && (
+            <figcaption class="mt-2.5 text-center font-mono text-xs text-muted">
+              {coverCaption}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
 
     {isFallback && <TranslationNotice lang={lang} originalUrl={alternates[contentLang]} />}
 

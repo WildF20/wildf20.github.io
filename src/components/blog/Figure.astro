@@ -1,0 +1,27 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure>
+  <Image
+    src={src}
+    alt={alt}
+    width={src.width}
+    height={src.height}
+    widths={[640, 960, 1200]}
+    sizes="(max-width: 768px) 100vw, 720px"
+    class="w-full rounded-xl border border-border bg-surface-subtle shadow-2xs"
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
