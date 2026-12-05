@@ -1,16 +1,15 @@
 /**
- * Non-translatable site configuration and placeholder developer identity.
- * Update these fields with your final details before publishing.
+ * Non-translatable site configuration and developer identity.
  */
 export const siteConfig = {
-  author: 'Alex Morgan',
-  handle: 'wildf20',
-  email: 'alex.morgan@example.com',
+  author: 'Wildan Febrian',
+  handle: 'WildF20',
+  location: 'Yogyakarta, Indonesia',
+  email: 'wildanfebrian9@gmail.com',
   siteUrl: 'https://wildf20.github.io',
   resumePath: '/resume/resume-placeholder.pdf',
   social: {
-    github: 'https://github.com/wildf20',
-    linkedin: 'https://linkedin.com/in/example-developer',
-    x: 'https://x.com/example_dev',
+    github: 'https://github.com/WildF20',
+    linkedin: 'https://www.linkedin.com/in/wildanfebrian',
   },
 } as const;
