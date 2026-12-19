@@ -37,8 +37,9 @@
     "hero": {
       "availability": "Open to opportunities & collaborations · Yogyakarta, ID",
       "greeting": "Hi, I'm {name}.",
-      "headline": "Software Engineer focused on data processing, system integration, and scalable web solutions.",
-      "subtext": "Plan your codes to solve the problem. Specializing in Laravel, Vue.js, TypeScript, Express.js, Bun, ElysiaJS, Go, Python, and database architecture.",
+      "headlinePrimary": "Software Engineer",
+      "headlineSecondary": "Building connected, scalable products",
+      "headlineHighlight": "products",
       "ctaPrimary": "View Projects",
       "ctaSecondary": "Read Blog",
       "ctaAbout": "About Me"

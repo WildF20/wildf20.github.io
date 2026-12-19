@@ -22,6 +22,15 @@ const featuredProjects = (await getLocalizedProjects(lang))
 
 const recentPosts = (await getLocalizedBlogPosts(lang)).slice(0, 3);
 
+const headlinePrimary = t(lang, 'home.hero.headlinePrimary');
+const headlineSecondary = t(lang, 'home.hero.headlineSecondary');
+const headlineHighlight = t(lang, 'home.hero.headlineHighlight');
+const highlightIndex = headlineHighlight ? headlineSecondary.indexOf(headlineHighlight) : -1;
+const headlineBefore =
+  highlightIndex >= 0 ? headlineSecondary.slice(0, highlightIndex) : headlineSecondary;
+const headlineAfter =
+  highlightIndex >= 0 ? headlineSecondary.slice(highlightIndex + headlineHighlight.length) : '';
+
 const alternates: Record<Locale, string> = {
   en: localePath('en', '/'),
   id: localePath('id', '/'),
@@ -48,7 +57,7 @@ const personJsonLd = {
   canonicalOverride={canonicalOverride}
   jsonLd={personJsonLd}
 >
-  <section class="max-w-3xl pb-16 sm:pb-20">
+  <section class="pb-16 sm:pb-20">
     <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-700 dark:text-emerald-300">
       <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
       <span>{t(lang, 'home.hero.availability')}</span>
@@ -58,15 +67,22 @@ const personJsonLd = {
       {t(lang, 'home.hero.greeting', { name: siteConfig.author })}
     </p>
 
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl sm:leading-[1.18]">
-      {t(lang, 'home.hero.headline')}
+    <h1 class="mt-3 tracking-tight text-balance text-ink">
+      <span class="block text-4xl leading-[1.08] font-semibold sm:text-5xl md:text-6xl">
+        {headlinePrimary}
+      </span>
+      <span class="mt-1.5 block text-2xl leading-[1.2] font-normal sm:mt-2 sm:text-3xl md:text-4xl md:leading-[1.16]">
+        {highlightIndex >= 0 ? (
+          <>
+            {headlineBefore}<span class="text-accent">{headlineHighlight}</span>{headlineAfter}
+          </>
+        ) : (
+          headlineSecondary
+        )}
+      </span>
     </h1>
 
-    <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-      {t(lang, 'home.hero.subtext')}
-    </p>
-
-    <div class="mt-7 flex flex-wrap items-center gap-3">
+    <div class="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
       <a
         href={localePath(lang, 'projects')}
         class="inline-flex items-center rounded-md bg-accent-solid px-4 py-2 text-sm font-medium text-white shadow-2xs transition-colors hover:bg-accent-solid-hover"

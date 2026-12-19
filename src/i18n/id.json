@@ -37,8 +37,9 @@
     "hero": {
       "availability": "Terbuka untuk peluang & kolaborasi · Yogyakarta, ID",
       "greeting": "Halo, saya {name}.",
-      "headline": "Software Engineer yang berfokus pada pemrosesan data, integrasi sistem, dan solusi web yang terukur.",
-      "subtext": "Plan your codes to solve the problem. Berfokus pada Laravel, Vue.js, TypeScript, Express.js, Bun, ElysiaJS, Go, Python, serta manajemen dan desain basis data.",
+      "headlinePrimary": "Software Engineer",
+      "headlineSecondary": "Membangun solusi digital terintegrasi",
+      "headlineHighlight": "solusi digital",
       "ctaPrimary": "Lihat Proyek",
       "ctaSecondary": "Baca Blog",
       "ctaAbout": "Tentang Saya"
